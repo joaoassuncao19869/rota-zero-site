@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#07111F" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F7FB" media="(prefers-color-scheme: light)">
+<title>Support · Rota Zero</title>
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#07111F;--sf:#12243A;--card:#182333;--ink:#F4F7FB;--mute:#94A3B8;--line:rgba(148,163,184,.16);--cyan:#00C8FF;--cyan-t:#00C8FF;--amber:#FFC861;--amber-t:#FFC861;--glass:rgba(7,17,31,.62)}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#F4F7FB;--sf:#FFFFFF;--card:#EEF2F7;--ink:#07111F;--mute:#5B6B80;--line:rgba(7,17,31,.1);--cyan:#0091C2;--cyan-t:#00739A;--amber:#B7791F;--amber-t:#7A4E0C;--glass:rgba(244,247,251,.7)}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cyan-t);overflow-wrap:anywhere}
+.nav{position:sticky;top:0;z-index:5;background:var(--glass);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,18px);max-width:860px;margin:0 auto;min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+.seg{display:flex;gap:4px;background:var(--card);border-radius:99px;padding:4px;border:1px solid var(--line)}
+.seg button{font:600 14px inherit;font-family:inherit;color:var(--mute);background:none;border:0;border-radius:99px;min-width:44px;min-height:36px;padding:0 10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--sf);color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:40px max(5vw,18px) 64px}
+h1{font-size:clamp(30px,7vw,42px);line-height:1.1;letter-spacing:-.025em;margin:0 0 8px}
+h2{font-size:21px;letter-spacing:-.01em;margin:34px 0 8px}
+h3{font-size:17px;margin:22px 0 4px}
+.meta{color:var(--mute);margin:0 0 24px}
+.box{background:var(--card);border-radius:20px;padding:18px 20px;margin:0 0 20px}
+.warn{border:1px solid color-mix(in srgb,var(--amber) 55%,transparent);background:color-mix(in srgb,var(--amber) 12%,transparent);border-radius:20px;padding:16px 20px;margin:0 0 24px}
+.warn b:first-child{color:var(--amber-t)}
+mark.ph{background:color-mix(in srgb,var(--amber) 30%,transparent);color:var(--ink);border:1px dashed var(--amber);border-radius:6px;padding:0 4px;font-weight:600}
+details{background:var(--card);border-radius:18px;padding:0 18px;margin-bottom:10px}
+summary{cursor:pointer;padding:14px 0;font-weight:600;min-height:44px}
+details p,details ul{color:var(--mute);margin-top:0}
+ul{padding-left:22px}
+li{margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;border-radius:14px;font-weight:650;text-decoration:none;background:linear-gradient(100deg,#00C8FF,#8F7BFF);color:#07111F}
+dl{display:grid;grid-template-columns:minmax(0,1fr);gap:2px 18px;margin:0}
+dt{color:var(--mute);font-size:14px;margin-top:10px}
+dd{margin:0}
+@media(min-width:640px){dl{grid-template-columns:200px minmax(0,1fr)}dt{margin-top:0}}
+footer{border-top:1px solid var(--line);padding:28px max(5vw,18px) 48px;color:var(--mute);font-size:14px}
+footer .in{max-width:860px;margin:0 auto}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 20px;margin-bottom:12px}
+footer nav a{color:var(--ink);padding:6px 0}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+[data-lang=en] article:not([lang=en]),[data-lang=pt] article:not([lang=pt]),[data-lang=de] article:not([lang=de]){display:none}
+.pt-pt{display:none}[data-pt=pt] .pt-pt{display:inline}[data-pt=pt] .pt-br{display:none}
+</style>
+</head>
+<body>
+<header class="nav"><div class="in">
+  <a class="logo" href="index.html" data-page="index.html"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00C8FF"/><stop offset="1" stop-color="#765BFF"/></linearGradient></defs><rect width="30" height="30" rx="9" fill="#12243A"/><path d="M8 9.5c5.5 0 5 6 9 6s4 5 5.5 5" fill="none" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round"/><circle cx="8" cy="9.5" r="2.3" fill="#765BFF"/><circle cx="22.5" cy="20.5" r="2.7" fill="#07111F" stroke="#00C8FF" stroke-width="1.8"/></svg>Rota Zero</a>
+  <div class="seg" role="group" aria-label="Language / Idioma / Sprache"><button type="button" data-l="en" lang="en" aria-pressed="true">EN</button><button type="button" data-l="pt" lang="pt" aria-pressed="false">PT</button><button type="button" data-l="de" lang="de" aria-pressed="false">DE</button></div>
+</div></header>
+<main>
+<article lang="en">
+
+<h1>Support</h1>
+<p class="meta">Help with Rota Zero for iPhone.</p>
+<div class="box">
+<p>Did not find your answer below? Email us with your iPhone model, iOS version and app version (Settings &gt; About in the app). Please do not send details about your debts; we do not need them.</p>
+<p style="margin:0"><a class="btn" href="mailto:kaufwelt.europe@gmail.com?subject=Rota%20Zero%20support">Email support</a></p>
+<p class="small" style="margin:10px 0 0">Address: kaufwelt.europe@gmail.com. We usually reply within a few business days.</p>
+</div>
+<h2>Premium and billing</h2>
+<details><summary>What is the difference between monthly and annual?</summary><p>Both unlock the same Premium features. Monthly renews every month; annual renews every year and costs less per month. Both renew automatically until you cancel.</p></details>
+<details><summary>How do I cancel?</summary><p>Subscriptions are managed by Apple. On your iPhone, open Settings &gt; your name &gt; Subscriptions, choose Rota Zero and tap Cancel Subscription, at least 24 hours before the renewal date. Premium stays active until the end of the period you paid for. Deleting the app does not cancel the subscription.</p></details>
+<details><summary>How do I switch between monthly and annual?</summary><p>In Settings &gt; your name &gt; Subscriptions &gt; Rota Zero, choose the other option. Apple applies the change according to its rules, usually at the next renewal date for a move to a cheaper plan.</p></details>
+<details><summary>How do I restore Premium on a new iPhone?</summary><p>Open the app, go to the Premium screen and tap Restore Purchases, signed in with the same Apple Account. Restoring never charges you again.</p></details>
+<details><summary>How do I get a refund?</summary><p>Refunds are handled by Apple, not by us. Go to <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, sign in, choose the purchase and select "Request a refund".</p></details>
+<h2>Using the app</h2>
+<details><summary>Which profile should I choose?</summary><p>The one closest to how money reaches you: fixed pay, variable income (self-employed, gig work, small business), seasonal income (farming) or a benefit or pension. You can change it any time in Profile; the plan is recalculated. Your essentials stay protected for every profile.</p></details>
+<details><summary>What counts as an essential? Can I edit the list?</summary><p>The app suggests housing, utilities, food, phone and internet, transport to work, health, school or childcare, and taxes your work depends on. You can change any amount, remove items or add your own. The tools (food, fuel, transport, housing, phone) can fill these amounts for you.</p></details>
+<details><summary>The minimums do not fit. What now?</summary><p>That turns on negotiation mode. The app splits the amount available among your creditors, starting with debts that put essentials at risk, and shows how much to offer each one, with a filled-in script. You talk to the creditors yourself; the app does not contact anyone.</p></details>
+<details><summary>Is there a bank comparator in my country?</summary><p>The comparator with average rates per institution is available in Brazil only. In the US, Portugal and Germany the app explains where to compare offers and what to check.</p></details>
+<details><summary>How do I change the language?</summary><p>The app follows your iPhone's language. To use another language only in Rota Zero, open iOS Settings &gt; Apps &gt; Rota Zero &gt; Language and choose English, Portuguese or German.</p></details>
+<details><summary>Reminders do not arrive.</summary><p>Check iOS Settings &gt; Notifications &gt; Rota Zero, and that Focus modes allow them. Reminders are local, so they work without internet.</p></details>
+<details><summary>How do I delete all my data?</summary><p>In the app, Settings &gt; Delete all data. Or delete the app. We hold no copy, because nothing is sent to us.</p></details>
+<h2>Free help with debt</h2>
+<p>Rota Zero is an educational tool, not financial advice. For personal guidance, consider a nonprofit credit counselor (for example, agencies affiliated with the NFCC in the US).</p>
+
+</article>
+<article lang="pt">
+
+<h1>Suporte</h1>
+<p class="meta">Ajuda com o Rota Zero para iPhone.</p>
+<div class="box">
+<p>Não encontrou a resposta abaixo? Mande um e-mail com o modelo do iPhone, a versão do iOS e a versão do app (Configurações &gt; Sobre, no app). Não mande detalhes das suas dívidas; não precisamos deles.</p>
+<p style="margin:0"><a class="btn" href="mailto:kaufwelt.europe@gmail.com?subject=Suporte%20Rota%20Zero">Mandar e-mail</a></p>
+<p class="small" style="margin:10px 0 0">Endereço: kaufwelt.europe@gmail.com. Costumamos responder em poucos dias úteis.</p>
+</div>
+<h2>Premium e cobrança</h2>
+<details><summary>Qual a diferença entre mensal e anual?</summary><p>Os dois liberam os mesmos recursos do Premium. O mensal renova todo mês; o anual renova todo ano e sai mais barato por mês. Os dois renovam sozinhos até você cancelar.</p></details>
+<details><summary>Como cancelo?</summary><p>As assinaturas são geridas pela Apple. No iPhone, abra <span class="pt-br">Ajustes</span><span class="pt-pt">Definições</span> &gt; seu nome &gt; <span class="pt-br">Assinaturas</span><span class="pt-pt">Subscrições</span>, escolha Rota Zero e toque em Cancelar, até 24 horas antes da renovação. O Premium continua ativo até o fim do período pago. Apagar o app não cancela a assinatura.</p></details>
+<details><summary>Como troco entre mensal e anual?</summary><p>No mesmo lugar (<span class="pt-br">Ajustes</span><span class="pt-pt">Definições</span> &gt; seu nome &gt; <span class="pt-br">Assinaturas</span><span class="pt-pt">Subscrições</span> &gt; Rota Zero), escolha a outra opção. A Apple aplica a troca conforme as regras dela, em geral na próxima renovação quando o plano novo é mais barato.</p></details>
+<details><summary>Como recupero o Premium num iPhone novo?</summary><p>Abra o app, vá à tela do Premium e toque em Restaurar compras, com a mesma Conta Apple. Restaurar nunca cobra de novo.</p></details>
+<details><summary>Como peço reembolso?</summary><p>Reembolsos são tratados pela Apple, não por nós. Entre em <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, escolha a compra e toque em "Solicitar reembolso".</p></details>
+<h2>Usando o app</h2>
+<details><summary>Qual perfil escolho?</summary><p>O mais próximo de como o dinheiro chega até você: renda fixa (CLT, servidor; em Portugal, conta de outrem ou função pública), renda variável (autônomo, diarista, cabeleireira, MEI, empresário; em Portugal, recibos verdes), renda de safra (agricultor) ou benefício (aposentado, reformado). Dá para trocar a qualquer momento em Perfil; o plano é recalculado. Os essenciais continuam protegidos em todos os perfis.</p></details>
+<details><summary>O que conta como essencial? Posso editar a lista?</summary><p>O app sugere moradia, água, luz e gás, comida e limpeza, telefone e internet, transporte para trabalhar, saúde, escola ou creche e os impostos de quem trabalha por conta (como o DAS do MEI). Você pode mudar qualquer valor, tirar itens ou criar os seus. As ferramentas (comida, combustível, transporte, moradia, telefone) podem preencher esses valores.</p></details>
+<details><summary>As parcelas mínimas não cabem. E agora?</summary><p>O app entra no modo negociação. Ele divide o valor disponível entre os credores, começando pelas dívidas que ameaçam os essenciais, e mostra quanto oferecer a cada um, com um roteiro pronto. Quem fala com os credores é você; o app não fala com ninguém.</p></details>
+<details><summary>Tem comparador de bancos em Portugal?</summary><p>O comparador com taxas médias por instituição existe só no Brasil. Em Portugal, o app explica onde comparar propostas e o que confirmar (TAEG, MTIC, comissões).</p></details>
+<details><summary>Como mudo o idioma?</summary><p>O app segue o idioma do iPhone. Para usar outro idioma só no Rota Zero, abra os ajustes do iOS &gt; Apps &gt; Rota Zero &gt; Idioma e escolha português, inglês ou alemão.</p></details>
+<details><summary>Os lembretes não chegam.</summary><p>Confira as notificações do Rota Zero nos ajustes do iOS e se o modo Foco permite. Os lembretes são locais e funcionam sem internet.</p></details>
+<details><summary>Como apago todos os meus dados?</summary><p>No app, Configurações &gt; Apagar todos os dados. Ou apague o app. Não temos cópia, porque nada é enviado para nós.</p></details>
+<h2>Ajuda gratuita com dívidas</h2>
+<p>O Rota Zero é uma ferramenta educativa, não é consultoria financeira. <span class="pt-br">Para orientação gratuita no Brasil: Procon, Defensoria Pública e os núcleos de superendividamento dos tribunais e Procons, e o portal consumidor.gov.br.</span><span class="pt-pt">Para apoio gratuito em Portugal: o Gabinete de Proteção Financeira da DECO e a Rede de Apoio ao Consumidor Endividado (RACE).</span></p>
+
+</article>
+<article lang="de">
+
+<h1>Support</h1>
+<p class="meta">Hilfe zu Rota Zero fürs iPhone.</p>
+<div class="box">
+<p>Keine Antwort gefunden? Schreib uns mit iPhone-Modell, iOS-Version und App-Version (in der App: Einstellungen &gt; Info). Bitte schicke keine Angaben zu deinen Schulden; wir brauchen sie nicht.</p>
+<p style="margin:0"><a class="btn" href="mailto:kaufwelt.europe@gmail.com?subject=Rota%20Zero%20Support">E-Mail schreiben</a></p>
+<p class="small" style="margin:10px 0 0">Adresse: kaufwelt.europe@gmail.com. Wir antworten meist innerhalb weniger Werktage.</p>
+</div>
+<h2>Premium und Abrechnung</h2>
+<details><summary>Was ist der Unterschied zwischen Monats- und Jahresabo?</summary><p>Beide schalten dieselben Premium-Funktionen frei. Das Monatsabo verlängert sich jeden Monat, das Jahresabo jedes Jahr und ist pro Monat günstiger. Beide verlängern sich automatisch, bis du kündigst.</p></details>
+<details><summary>Wie kündige ich?</summary><p>Abos verwaltet Apple. Öffne auf dem iPhone Einstellungen &gt; dein Name &gt; Abonnements, wähle Rota Zero und tippe auf „Abo kündigen“, spätestens 24 Stunden vor der Verlängerung. Premium bleibt bis zum Ende des bezahlten Zeitraums aktiv. Das Löschen der App kündigt das Abo nicht.</p></details>
+<details><summary>Wie wechsle ich zwischen monatlich und jährlich?</summary><p>Unter Einstellungen &gt; dein Name &gt; Abonnements &gt; Rota Zero die andere Option wählen. Apple setzt den Wechsel nach eigenen Regeln um, bei einem günstigeren Plan meist zur nächsten Verlängerung.</p></details>
+<details><summary>Wie stelle ich Premium auf einem neuen iPhone wieder her?</summary><p>In der App den Premium-Bildschirm öffnen und „Käufe wiederherstellen“ tippen, mit demselben Apple Account. Das Wiederherstellen kostet nichts.</p></details>
+<details><summary>Wie bekomme ich eine Erstattung?</summary><p>Erstattungen bearbeitet Apple, nicht wir: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, anmelden, Kauf wählen, „Rückerstattung anfordern“.</p></details>
+<h2>Die App nutzen</h2>
+<details><summary>Welches Profil passt zu mir?</summary><p>Das, das am besten beschreibt, wie dein Geld hereinkommt: festes Gehalt (angestellt, verbeamtet), schwankendes Einkommen (selbstständig, Minijob, Unternehmen), saisonal (Landwirtschaft) oder Rente. Du kannst es jederzeit unter Profil ändern; der Plan wird neu berechnet. Die Fixkosten bleiben in jedem Profil geschützt.</p></details>
+<details><summary>Was zählt als Fixkosten? Kann ich die Liste ändern?</summary><p>Die App schlägt Miete und Nebenkosten, Strom und Heizung, Lebensmittel, Handy und Internet, Deutschlandticket oder Sprit, Gesundheit, Kita, Rundfunkbeitrag und Versicherungen sowie Vorauszahlungen von Selbstständigen vor. Jeder Betrag lässt sich ändern, löschen oder ergänzen. Die Werkzeuge (Essen, Sprit, Mobilität, Wohnen, Handy) können die Beträge für dich ausfüllen.</p></details>
+<details><summary>Die Mindestraten passen nicht. Was nun?</summary><p>Dann startet der Verhandlungsmodus. Die App verteilt den verfügbaren Betrag auf die Gläubiger, zuerst auf Schulden, die Lebenswichtiges gefährden, und zeigt, wie viel du jedem anbieten kannst, mit fertiger Vorlage. Den Kontakt zu den Gläubigern übernimmst du selbst; die App kontaktiert niemanden.</p></details>
+<details><summary>Gibt es den Bankenvergleich in Deutschland?</summary><p>Der Vergleich mit Durchschnittszinsen pro Bank ist nur für Brasilien verfügbar. In Deutschland erklärt die App, worauf du vor einer Umschuldung achtest: effektiver Jahreszins, Gesamtbetrag und Gebühren.</p></details>
+<details><summary>Wie ändere ich die Sprache?</summary><p>Die App folgt der Sprache deines iPhones. Für eine andere Sprache nur in Rota Zero: iOS-Einstellungen &gt; Apps &gt; Rota Zero &gt; Sprache, dann Deutsch, Englisch oder Portugiesisch wählen.</p></details>
+<details><summary>Erinnerungen kommen nicht an.</summary><p>Prüfe Einstellungen &gt; Mitteilungen &gt; Rota Zero und ob ein Fokus-Modus sie erlaubt. Erinnerungen sind lokal und funktionieren ohne Internet.</p></details>
+<details><summary>Wie lösche ich alle meine Daten?</summary><p>In der App: Einstellungen &gt; Alle Daten löschen. Oder die App löschen. Wir haben keine Kopie, weil nichts an uns übertragen wird.</p></details>
+<h2>Kostenlose Hilfe bei Schulden</h2>
+<p>Rota Zero ist ein Werkzeug zum Lernen und Planen, keine Finanz- oder Schuldnerberatung. Kostenlose, persönliche Beratung gibt es bei anerkannten Schuldnerberatungsstellen, etwa von Caritas, Diakonie, Verbraucherzentralen oder der Kommune.</p>
+
+</article>
+</main>
+<footer><div class="in">
+  <nav aria-label="Rota Zero">
+    <a href="index.html" data-page="index.html" data-f="0">Home</a>
+    <a href="privacy.html" data-page="privacy.html" data-f="1">Privacy</a>
+    <a href="terms.html" data-page="terms.html" data-f="2">Terms</a>
+    <a href="support.html" data-page="support.html" data-f="3">Support</a>
+  </nav>
+  <p data-f="5">Rota Zero is an educational tool, not financial advice.</p>
+  <p>&copy; <span id="yr">2026</span> Rota Zero</p>
+</div></footer>
+<script>
+(function(){
+  var d=document,r=d.documentElement,T={"en": "Support · Rota Zero", "pt": "Suporte · Rota Zero", "de": "Support · Rota Zero"},HASH={"en":"en","pt-BR":"pt","pt-PT":"pt-pt","de":"de"};
+  function norm(v){v=(v||"").toLowerCase().replace("_","-");if(v==="pt-pt")return"pt-PT";if(v==="pt"||v==="pt-br")return"pt-BR";if(v.indexOf("de")===0)return"de";if(v.indexOf("en")===0)return"en";return null}
+  function stored(){try{return norm(localStorage.getItem("rz-lang"))}catch(e){return null}}
+  function guess(){var ls=navigator.languages||[navigator.language||""];for(var i=0;i<ls.length;i++){var l=(ls[i]||"").toLowerCase();if(l.indexOf("pt-pt")===0)return"pt-PT";if(l.indexOf("pt")===0)return"pt-BR";if(l.indexOf("de")===0)return"de";if(l.indexOf("en")===0)return"en"}return"en"}
+  function art(full){return full.indexOf("pt")===0?"pt":full}
+  function apply(full,push){
+    var a=art(full);if(!d.querySelector('article[lang="'+a+'"]'))a=d.querySelector("article").getAttribute("lang");
+    r.setAttribute("data-lang",a);r.setAttribute("data-pt",full==="pt-PT"?"pt":"br");
+    r.lang=full==="de"?"de-DE":full;d.title=T[a];
+    d.querySelectorAll(".seg button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===a?"true":"false")});
+    d.querySelectorAll("[data-page]").forEach(function(x){x.href=x.getAttribute("data-page")+"#"+HASH[full]});
+    d.querySelectorAll("footer [data-f]").forEach(function(x){x.textContent=F[a][+x.getAttribute("data-f")]});
+    try{localStorage.setItem("rz-lang",full)}catch(e){}
+    if(push&&history.replaceState)history.replaceState(null,"","#"+HASH[full]);
+  }
+  var F={"en": ["Home", "Privacy", "Terms", "Support", "Legal notice (Impressum)", "Rota Zero is an educational tool, not financial advice."], "pt": ["Início", "Privacidade", "Termos", "Suporte", "Impressum (Alemanha)", "O Rota Zero é uma ferramenta educativa, não é consultoria financeira."], "de": ["Startseite", "Datenschutz", "Nutzungsbedingungen", "Support", "Impressum", "Rota Zero ist ein Werkzeug zum Lernen und Planen, keine Finanzberatung."]};
+  d.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){var l=b.getAttribute("data-l"),s=stored();apply(l==="pt"?(s==="pt-PT"?"pt-PT":"pt-BR"):l,true)})});
+  function fromHash(){return norm((location.hash||"").slice(1))}
+  window.addEventListener("hashchange",function(){var l=fromHash();if(l)apply(l,false)});
+  apply(fromHash()||stored()||guess(),false);
+  var y=d.getElementById("yr");if(y)y.textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

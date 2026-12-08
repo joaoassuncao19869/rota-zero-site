@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">Rota Zero: Monthly Budget and Debt Payoff Plan for iPhone</title>
+<meta name="description" data-i18n-content="desc" content="A guide to the whole month. Rota Zero protects housing, food, utilities and transport first, adapts to how you earn, then builds a debt plan and negotiation amounts with what is left. No bank login.">
+<meta property="og:title" data-i18n-content="title" content="Rota Zero: Monthly Budget and Debt Payoff Plan for iPhone">
+<meta property="og:description" data-i18n-content="desc" content="A guide to the whole month. Rota Zero protects housing, food, utilities and transport first, adapts to how you earn, then builds a debt plan and negotiation amounts with what is left. No bank login.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#07111F" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F7FB" media="(prefers-color-scheme: light)">
+<!-- SMART APP BANNER do Safari: quando o app estiver publicado, descomente e troque 0000000000 pelo ID numérico do app. -->
+<!-- <meta name="apple-itunes-app" content="app-id=0000000000"> -->
+<!-- Tudo é servido por este site: fonte Inter em fonts/ (SIL OFL). No iPhone e no Mac aparece a fonte do sistema (SF Pro). Nenhuma requisição a terceiros. -->
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* Paleta Global Future (DESIGN-GLOBAL-FUTURE.md §3). Escuro é o padrão; claro por prefers-color-scheme. */
+:root{color-scheme:dark;
+  --bg:#07111F;--sf:#12243A;--card:#182333;--ink:#F4F7FB;--mute:#94A3B8;--line:rgba(148,163,184,.16);
+  --cyan:#00C8FF;--violet:#765BFF;--coral:#FF8A7A;--amber:#FFC861;--teal:#3DD9C1;
+  --cyan-t:#00C8FF;--violet-t:#A594FF;--coral-t:#FF8A7A;--amber-t:#FFC861;--teal-t:#3DD9C1;
+  --grad:linear-gradient(100deg,#00C8FF,#8F7BFF);--on-grad:#07111F;
+  --glass:rgba(7,17,31,.62);--dot:148,163,184;--glow:0,200,255}
+@media(prefers-color-scheme:light){:root{color-scheme:light;
+  --bg:#F4F7FB;--sf:#FFFFFF;--card:#EEF2F7;--ink:#07111F;--mute:#5B6B80;--line:rgba(7,17,31,.1);
+  --cyan:#0091C2;--violet:#5B3FF0;--coral:#D9534A;--amber:#B7791F;--teal:#0E9F8A;
+  --cyan-t:#00739A;--violet-t:#5B3FF0;--coral-t:#B8392F;--amber-t:#8A5A10;--teal-t:#0A7A6A;
+  --grad:linear-gradient(100deg,#007AA3,#5B3FF0);--on-grad:#FFFFFF;
+  --glass:rgba(244,247,251,.7);--dot:91,107,128;--glow:0,145,194}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip;font-feature-settings:"tnum" 0}
+.num,.price,.s-big,.s-val{font-variant-numeric:tabular-nums}
+svg{max-width:100%}
+a{color:var(--cyan-t)}
+.band{padding:64px max(5vw,18px)}
+.alt{background:var(--sf)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;margin:0;letter-spacing:-.025em}
+h1{font-weight:750;font-size:clamp(34px,8.4vw,60px);line-height:1.05}
+h2{font-weight:720;font-size:clamp(28px,6vw,42px);line-height:1.1;margin-bottom:16px}
+h3{font-weight:650;font-size:19px;line-height:1.3;margin-bottom:6px}
+p{margin:0 0 14px}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.lead{font-size:clamp(17px,4.2vw,20px);color:var(--mute);max-width:62ch}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-weight:650;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan-t);margin-bottom:14px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px rgba(var(--glow),.8)}
+.card{background:var(--card);border-radius:22px;padding:24px}
+.alt .card{background:var(--bg)}
+.tag{display:inline-block;font-weight:650;font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:99px;background:color-mix(in srgb,var(--amber) 20%,transparent);color:var(--amber-t);white-space:nowrap}
+.tag.v{background:color-mix(in srgb,var(--violet) 20%,transparent);color:var(--violet-t)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.ico svg{width:24px;height:24px}
+.grid2,.grid3,.grid4{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:700px){.grid2,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.band{padding-block:96px}}
+
+/* espaço: névoa e estrelas sutis atrás de tudo; cartões de vidro com borda interna de luz, reflexo no topo e sombra de contato */
+:root{--gcard:rgba(24,35,51,.84);--ghi:rgba(255,255,255,.055);--gedge:rgba(190,215,255,.13);--contact:0 22px 44px -26px rgba(0,0,0,.85),0 2px 6px -2px rgba(0,0,0,.35);--star-o:.5}
+@media(prefers-color-scheme:light){:root{--gcard:rgba(255,255,255,.86);--ghi:rgba(255,255,255,.95);--gedge:rgba(7,17,31,.08);--contact:0 16px 34px -22px rgba(16,42,80,.3),0 1px 3px rgba(16,42,80,.06);--star-o:0}}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cg fill='%23DDEBFF'%3E%3Ccircle cx='103.6' cy='48.3' r='0.8' fill-opacity='0.28'/%3E%3Ccircle cx='262.8' cy='30.1' r='0.7' fill-opacity='0.29'/%3E%3Ccircle cx='162.4' cy='12.0' r='0.6' fill-opacity='0.52'/%3E%3Ccircle cx='77.0' cy='176.3' r='0.45' fill-opacity='0.79'/%3E%3Ccircle cx='39.6' cy='71.4' r='0.8' fill-opacity='0.63'/%3E%3Ccircle cx='19.8' cy='187.4' r='0.45' fill-opacity='0.88'/%3E%3Ccircle cx='14.9' cy='274.7' r='0.55' fill-opacity='0.52'/%3E%3Ccircle cx='173.0' cy='182.7' r='0.7' fill-opacity='0.78'/%3E%3Ccircle cx='57.8' cy='186.1' r='0.8' fill-opacity='0.37'/%3E%3Ccircle cx='31.2' cy='227.9' r='0.7' fill-opacity='0.29'/%3E%3Ccircle cx='65.9' cy='217.7' r='0.6' fill-opacity='0.76'/%3E%3Ccircle cx='149.0' cy='295.5' r='0.55' fill-opacity='0.44'/%3E%3Ccircle cx='254.2' cy='223.7' r='0.5' fill-opacity='0.3'/%3E%3Ccircle cx='96.1' cy='158.4' r='0.55' fill-opacity='0.72'/%3E%3Ccircle cx='92.1' cy='313.7' r='0.45' fill-opacity='0.58'/%3E%3Ccircle cx='52.8' cy='109.5' r='0.6' fill-opacity='0.52'/%3E%3Ccircle cx='307.8' cy='24.8' r='0.7' fill-opacity='0.62'/%3E%3Ccircle cx='280.2' cy='100.4' r='0.8' fill-opacity='0.48'/%3E%3Ccircle cx='158.9' cy='255.0' r='0.45' fill-opacity='0.8'/%3E%3Ccircle cx='302.3' cy='151.7' r='0.8' fill-opacity='0.29'/%3E%3Ccircle cx='234.0' cy='99.1' r='0.7' fill-opacity='0.9'/%3E%3Ccircle cx='263.0' cy='91.1' r='0.6' fill-opacity='0.83'/%3E%3Ccircle cx='111.0' cy='301.0' r='0.55' fill-opacity='0.36'/%3E%3Ccircle cx='37.5' cy='18.9' r='1.0' fill-opacity='0.44'/%3E%3Ccircle cx='236.3' cy='127.3' r='1.0' fill-opacity='0.57'/%3E%3Ccircle cx='53.2' cy='128.5' r='0.55' fill-opacity='0.82'/%3E%3Ccircle cx='262.2' cy='276.5' r='0.55' fill-opacity='0.71'/%3E%3Ccircle cx='315.7' cy='218.5' r='0.6' fill-opacity='0.87'/%3E%3Ccircle cx='48.3' cy='56.4' r='0.5' fill-opacity='0.68'/%3E%3Ccircle cx='3.9' cy='265.9' r='0.5' fill-opacity='0.42'/%3E%3Ccircle cx='1.3' cy='134.1' r='0.55' fill-opacity='0.65'/%3E%3Ccircle cx='102.0' cy='40.2' r='1.0' fill-opacity='0.59'/%3E%3Ccircle cx='197.6' cy='216.4' r='0.45' fill-opacity='0.55'/%3E%3Ccircle cx='278.7' cy='304.6' r='0.8' fill-opacity='0.77'/%3E%3Ccircle cx='125.6' cy='127.7' r='0.45' fill-opacity='0.56'/%3E%3Ccircle cx='128.1' cy='61.0' r='0.5' fill-opacity='0.54'/%3E%3Ccircle cx='35.2' cy='192.2' r='0.45' fill-opacity='0.25'/%3E%3Ccircle cx='48.4' cy='32.5' r='0.55' fill-opacity='0.65'/%3E%3Ccircle cx='22.5' cy='66.5' r='0.6' fill-opacity='0.35'/%3E%3Ccircle cx='80.7' cy='111.2' r='0.55' fill-opacity='0.56'/%3E%3Ccircle cx='36.9' cy='156.2' r='0.6' fill-opacity='0.56'/%3E%3Ccircle cx='99.8' cy='46.1' r='0.8' fill-opacity='0.47'/%3E%3Ccircle cx='84.7' cy='265.2' r='0.5' fill-opacity='0.59'/%3E%3Ccircle cx='65.7' cy='304.6' r='0.55' fill-opacity='0.35'/%3E%3Ccircle cx='173.8' cy='8.7' r='0.7' fill-opacity='0.44'/%3E%3Ccircle cx='205.7' cy='29.1' r='1.0' fill-opacity='0.42'/%3E%3C/g%3E%3C/svg%3E") 0 0/320px 320px,radial-gradient(70% 40% at 50% 0%,rgba(var(--glow),.10),transparent 70%),radial-gradient(50% 40% at 100% 60%,rgba(118,91,255,.06),transparent 70%);opacity:1}
+@media(prefers-color-scheme:light){body::before{background:radial-gradient(80% 40% at 50% 0%,rgba(0,145,194,.10),transparent 70%),radial-gradient(60% 40% at 100% 70%,rgba(91,63,240,.06),transparent 70%)}}
+.alt{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--sf) 70%,transparent) 12%,color-mix(in srgb,var(--sf) 70%,transparent) 88%,transparent)}
+.card,.chips li,.flow li,details,.notes li{background-color:var(--gcard);background-image:linear-gradient(180deg,var(--ghi),transparent 46%);border:1px solid var(--gedge);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),var(--contact);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%)}
+.alt .card{background-color:var(--gcard)}
+.rules .card{border-top:3px solid var(--c)}
+.plan.best{background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;border:2px solid transparent}
+.btn.p{position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 30px -16px rgba(var(--glow),.7)}
+.phone{box-shadow:0 0 0 1.5px #2A3A52,inset 0 1px 0 rgba(255,255,255,.08),0 40px 90px -40px rgba(var(--glow),.55)}
+
+/* barra de navegação: único lugar com vidro */
+.nav{position:sticky;top:0;z-index:20;background:var(--glass);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,18px);max-width:1180px;margin:0 auto;min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--ink);text-decoration:none;white-space:nowrap;flex:none}
+@media(max-width:400px){.lang select{max-width:160px;padding-left:30px;padding-right:26px}.lang svg{left:9px}}
+.links{display:none;gap:26px;font-size:15px}
+.links a{color:var(--mute);text-decoration:none}.links a:hover{color:var(--ink)}
+@media(min-width:900px){.links{display:flex}}
+.lang{position:relative;display:flex;align-items:center}
+.lang svg{position:absolute;left:11px;pointer-events:none;color:var(--mute)}
+.lang select{appearance:none;-webkit-appearance:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;font:500 14px/1.2 inherit;font-family:inherit;padding:11px 30px 11px 34px;min-height:44px;cursor:pointer;max-width:190px;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 16px) 52%,calc(100% - 11px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+
+/* globo: o planeta inteiro girando com a "Órbita da dívida" (dívidas de exemplo, marcadas como simulação), numa faixa própria: nenhum texto por cima */
+.orbit{position:relative;padding:18px 0 6px}
+.globe{display:block;position:relative;width:100%;height:clamp(360px,46vw,600px)}
+.orbit::before{content:"";position:absolute;left:50%;top:46%;width:min(130vw,1100px);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(var(--glow),.14),rgba(118,91,255,.07) 52%,transparent 74%);pointer-events:none}
+.orbit-cap{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 18px;margin:8px auto 0;padding:0 18px;font-size:13px;color:var(--mute);text-align:center}
+.orbit-cap span{display:inline-flex;align-items:center;gap:8px}
+.orbit-cap i{display:inline-block;flex:none}
+.orbit-cap .l1{width:9px;height:9px;border-radius:50%;background:#FF8A7A;box-shadow:0 0 10px #FF8A7A}
+.orbit-cap .l2{width:7px;height:7px;border-radius:50%;background:#7D8BA0}
+.orbit-cap .l3{width:20px;height:2px;border-radius:2px;background:var(--grad);box-shadow:0 0 8px rgba(var(--glow),.6)}
+.rzg>.rzg-orbit{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.rzg>.rzg-orbit.back{z-index:0}.rzg>.rzg-still{z-index:1}.rzg>.rzg-orbit.front{z-index:2}.rzg>.rzg-gl{z-index:3}
+.rzg>.rzg-gl{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .7s ease}
+.rzg>.rzg-still{position:absolute;max-width:none;transition:opacity .7s ease}
+.rzg.on>.rzg-still{opacity:0}
+.rzg>.rzg-dots{position:absolute;inset:0;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){.rzg>.rzg-gl,.rzg>.rzg-still{transition:none}}
+
+/* selo App Store */
+.badge{display:inline-block;line-height:0;border-radius:10px;transition:transform .15s}
+.badge:active{transform:scale(.97)}
+.badge svg{height:54px;width:auto;display:block}
+.notes{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none;font-size:14px}
+.notes li{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px 6px 9px}
+.notes svg{flex:none}
+
+/* hero */
+.hero{padding-top:8px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:44px;align-items:center}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:clamp(17px,4.3vw,20px);color:var(--mute);margin:20px 0 28px;max-width:46ch}
+.hero .sub b{color:var(--ink);font-weight:600}
+@media(min-width:900px){.hgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+
+/* iPhone (HTML/SVG) */
+.device{width:min(300px,86vw);margin:0 auto}
+.phone{position:relative;border-radius:50px;background:#05090F;padding:10px;box-shadow:0 0 0 1.5px #2A3A52,0 40px 90px -40px rgba(var(--glow),.55)}
+.screen{position:relative;border-radius:41px;background:#07111F;color:#F4F7FB;overflow:hidden;padding:12px 13px 0;font-size:12px;line-height:1.35;display:flex;flex-direction:column;gap:9px;--m:#94A3B8}
+@media(prefers-color-scheme:light){.screen{background:#F4F7FB;color:#07111F;--m:#5B6B80}.screen .s-card{background:#fff}}
+.status{display:flex;justify-content:space-between;align-items:center;height:22px;padding:0 14px 0 18px;font-weight:600;font-size:12.5px}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:86px;height:25px;border-radius:14px;background:#000}
+.s-top{display:flex;justify-content:space-between;align-items:center;margin-top:2px;gap:8px}
+.s-top b{font-weight:700;font-size:19px;letter-spacing:-.02em}
+.s-k{font-size:10.5px;color:var(--m)}
+.s-card{background:#12243A;border-radius:20px;padding:12px}
+.s-zero{display:flex;align-items:center;gap:12px}
+.s-zero .d{font-weight:750;font-size:23px;line-height:1.05;letter-spacing:-.02em;margin-top:2px}
+.s-zero .p{font-size:11px;color:var(--cyan-t);margin-top:3px;font-weight:600}
+.s-ring{flex:none}
+.s-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px;margin:8px 0 8px}
+.s-bar i{display:block;height:100%}
+.s-leg{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
+.s-leg div{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:6px;align-items:center;font-size:10.5px}
+.s-leg i{width:8px;height:8px;border-radius:50%}
+.s-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;font-size:11px}
+.s-row+.s-row{border-top:1px solid rgba(148,163,184,.16)}
+.s-row small{display:block;color:var(--m);font-size:10px}
+.s-mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.s-mods span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;color:var(--m);background:rgba(148,163,184,.1);border-radius:12px;padding:7px 2px}
+.s-mods svg{width:16px;height:16px;color:var(--cyan-t)}
+.s-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0 -13px;padding:7px 0 18px;border-top:1px solid rgba(148,163,184,.16);font-size:8px;color:var(--m);text-align:center;position:relative;background:rgba(18,36,58,.6)}
+@media(prefers-color-scheme:light){.s-tabs{background:rgba(255,255,255,.7)}}
+.s-tabs span{display:flex;flex-direction:column;align-items:center;gap:2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.s-tabs .on{color:var(--cyan-t)}
+.s-tabs::after{content:"";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:96px;height:4px;border-radius:2px;background:currentColor;opacity:.5}
+.simtag{position:absolute;top:44px;right:16px}
+.cap{text-align:center;margin-top:16px;font-size:13px;color:var(--mute)}
+#m-bar i{transform-origin:left;transition:transform .9s cubic-bezier(.3,.7,.3,1)}
+.js #m-bar.wait i{transform:scaleX(0)}
+
+/* perfis */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.chips li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px;flex:1 1 230px;max-width:100%}
+.chips b{display:block;font-weight:650}
+.chips span{display:block;font-size:14px;color:var(--mute);line-height:1.45;margin-top:2px}
+.rules{margin-top:22px}
+.rules .card{border-top:3px solid var(--c)}
+.rules b{display:block;font-weight:650;margin-bottom:4px}
+.rules span{display:block;font-size:15px;color:var(--mute)}
+.note{display:flex;gap:10px;align-items:flex-start;margin-top:22px;padding:14px 16px;border-radius:18px;background:color-mix(in srgb,var(--teal) 12%,transparent);font-size:15px}
+.note svg{flex:none;color:var(--teal-t);margin-top:2px}
+
+/* fluxo */
+.flow{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:30px 0 0;padding:0;list-style:none}
+.flow li{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:20px;padding:16px 18px;font-weight:600}
+.flow li span{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.flow .n{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:15px;color:#07111F;background:var(--c)}
+@media(min-width:760px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}.flow li{flex-direction:column;align-items:flex-start}}
+.ess{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.ess li{display:inline-flex;align-items:center;gap:8px;background:var(--card);border-radius:99px;padding:8px 14px;font-size:15px}
+.ess li i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+
+/* plano e negociação */
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:start}
+@media(min-width:900px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
+.ticks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.ticks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
+.ticks svg{color:var(--cyan-t);margin-top:3px}
+.neg-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.neg-s{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.neg-s div{background:var(--sf);border-radius:16px;padding:12px;font-size:13px;color:var(--mute)}
+.alt .neg-s div{background:var(--card)}
+.neg-s b{display:block;font-size:22px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.neg-s div+div b{color:var(--coral-t)}
+.rows{list-style:none;padding:0;margin:0}
+.rows li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.rows i{width:10px;height:10px;border-radius:50%}
+.rows small{display:block;color:var(--mute);font-size:13px}
+.rows b{font-variant-numeric:tabular-nums}
+.quote{margin:16px 0 0;padding:14px 16px;border-left:3px solid var(--cyan);background:var(--sf);border-radius:0 14px 14px 0;font-size:15px}
+.alt .quote{background:var(--card)}
+
+/* ferramentas */
+.tool{display:flex;flex-direction:column;gap:10px}
+.tool h3{margin:4px 0 0}
+.tool p{margin:0;color:var(--mute);font-size:15px}
+.tool.wide{grid-column:1/-1}.tool.wide p{max-width:86ch}
+.tool .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.spot{margin-top:14px}
+.bars{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14px}
+.bars .t{grid-column:1/-1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bars .t i{display:block;height:100%;border-radius:99px;background:var(--c)}
+.list{list-style:none;padding:0;margin:10px 0 0}
+.list li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.list small{display:block;color:var(--mute);font-size:12.5px}
+.list b{text-align:right;font-variant-numeric:tabular-nums}
+.list .pk{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+.box{width:20px;height:20px;border-radius:6px;border:2px solid var(--mute)}
+.box.on{background:var(--teal);border-color:var(--teal)}
+.meter{height:8px;border-radius:99px;background:var(--line);margin-top:12px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--teal)}
+
+/* premium */
+.plans{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:28px}
+@media(min-width:760px){.plans{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.plan{display:flex;flex-direction:column;gap:8px;position:relative}
+.plan.best{background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;border:2px solid transparent;box-shadow:0 30px 70px -45px rgba(var(--glow),.9)}
+.plan .price{font-size:34px;font-weight:750;letter-spacing:-.02em;line-height:1.1}
+.plan .per{font-size:15px;color:var(--mute)}
+.plan ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px;font-size:15px}
+.plan li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px}
+.plan li svg{color:var(--cyan-t);margin-top:4px}
+.save{display:inline-block;align-self:flex-start;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:var(--grad);color:var(--on-grad)}
+.calc{font-size:14px;color:var(--ink);background:var(--sf);border-radius:12px;padding:8px 10px}
+.btn{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:12px 20px;border-radius:14px;font-weight:650;text-decoration:none;margin-top:auto}
+.btn.p{background:var(--grad);color:var(--on-grad)}
+.btn.s{background:var(--sf);color:var(--ink);border:1px solid var(--line)}
+.trial{color:var(--teal-t);font-weight:600;font-size:14px}
+.terms{margin-top:22px;font-size:14px;color:var(--mute);max-width:80ch}
+.terms p{margin-bottom:8px}
+
+/* privacidade */
+.priv{list-style:none;padding:0;margin:26px 0 0}
+.priv li{display:flex;gap:14px;align-items:flex-start}
+.priv b{display:block}
+.priv div span{display:block;color:var(--mute);font-size:15px}
+.label{border:1px solid var(--line)}
+.label .h{font-weight:700;font-size:20px}
+
+/* faq */
+details{background:var(--card);border-radius:18px;padding:0 18px;margin-bottom:10px}
+summary{cursor:pointer;padding:16px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--cyan-t);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin:0 0 16px}
+
+/* final e rodapé */
+.final{text-align:center}
+.final .lead{margin:0 auto 26px}
+footer{padding:40px max(5vw,18px) 56px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 18px}
+footer nav a{color:var(--ink);padding:6px 0}
+.disc{max-width:80ch}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+  <defs>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5M6.5 9.5V19.5h11V9.5M10 19.5v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L6 13.5h5L10 21l7-10.5h-5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4.5h2.5l2.2 10h10.1l2-7H7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19" r="1.5" fill="currentColor"/><circle cx="16.5" cy="19" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3.5 9.5a12 12 0 0117 0M6.5 12.8a7.7 7.7 0 0111 0M9.5 16a3.4 3.4 0 015 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="19" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16.5v-4l2-5h12l2 5v4zM4 12.5h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="7.5" cy="17" r="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="16.5" cy="17" r="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 5.5h15v10h-8l-4.5 3.5v-3.5h-2.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.5 10.5h7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M4 10h16M12 4l8 4H4zM6 10v7M10 10v7M14 10v7M18 10v7M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-nobank" viewBox="0 0 24 24"><path d="M4 10h16M12 4l8 4H4zM6 10v7M10 10v7M14 10v7M18 10v7M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 20L20 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-face" viewBox="0 0 24 24"><path d="M3 8V5.5A2.5 2.5 0 015.5 3H8M16 3h2.5A2.5 2.5 0 0121 5.5V8M21 16v2.5a2.5 2.5 0 01-2.5 2.5H16M8 21H5.5A2.5 2.5 0 013 18.5V16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.5 9v1.5M15.5 9v1.5M12 9v4h-1M9 16c1.8 1.4 4.2 1.4 6 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.6 2.7 2.6 15.3 0 18M12 3c-2.6 2.7-2.6 15.3 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8.5l-8 4-8-4zM4 8l8 4 8-4M12 12v8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M4 6.5l1.2 1.2L7 5.5M4 12l1.2 1.2L7 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5.3" cy="17.5" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 11v5.5M12 7.6v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="apple" viewBox="0 0 24 24"><path fill="#fff" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
+  <symbol id="badge" viewBox="0 0 120 40">
+    <rect x=".5" y=".5" width="119" height="39" rx="6.5" fill="#000" stroke="#a6a6a6"/>
+    <use href="#apple" x="8.5" y="7.6" width="21" height="24"/>
+    <text id="badge-s" x="35.4" y="15.6" fill="#fff" font-family="-apple-system,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="7.4" font-weight="500" letter-spacing=".1">Download on the</text>
+    <text x="34.8" y="30.6" fill="#fff" font-family="-apple-system,'SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16.2" font-weight="600" letter-spacing="-.45">App Store</text>
+  </symbol>
+
+  <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M5 20V5.5A1.5 1.5 0 016.5 4h6A1.5 1.5 0 0114 5.5V20M3.5 20h12M5 10h9M14 8.5l3 2.5v6a1.5 1.5 0 003 0V9l-2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M5 11h14M7.5 17.5V20M16.5 17.5V20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><circle cx="8.5" cy="14.3" r="1" fill="currentColor"/><circle cx="15.5" cy="14.3" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M6 7h10v6a5 5 0 01-10 0zM16 9h1.5a2.5 2.5 0 010 5H16M8 3.5v1.5M11 3v2M14 3.5v1.5M5 21h12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="18" cy="18" r="2.2" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M8 6.5h6.5a3 3 0 010 6h-5a3 3 0 000 6H16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M4 10h16M8.5 3v4M15.5 3v4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="in">
+    <a class="logo" href="#top" id="top">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00C8FF"/><stop offset="1" stop-color="#765BFF"/></linearGradient></defs><rect width="30" height="30" rx="9" fill="#12243A"/><path d="M8 9.5c5.5 0 5 6 9 6s4 5 5.5 5" fill="none" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round"/><circle cx="8" cy="9.5" r="2.3" fill="#765BFF"/><circle cx="22.5" cy="20.5" r="2.7" fill="#07111F" stroke="#00C8FF" stroke-width="1.8"/></svg>
+      Rota Zero
+    </a>
+    <nav class="links" data-i18n-aria="nav_a" aria-label="Sections">
+      <a href="#profile" data-i18n="nav_1">Your profile</a>
+      <a href="#tools" data-i18n="nav_2">Tools</a>
+      <a href="#premium" data-i18n="nav_3">Premium</a>
+      <a href="#faq" data-i18n="nav_4">FAQ</a>
+    </nav>
+    <label class="lang">
+      <svg width="16" height="16" aria-hidden="true"><use href="#i-globe"/></svg>
+      <span class="sr" data-i18n="sel">Language</span>
+      <select id="lang">
+        <option value="en" lang="en">English</option>
+        <option value="pt-BR" lang="pt-BR">Português (BR)</option>
+        <option value="pt-PT" lang="pt-PT">Português (PT)</option>
+        <option value="de" lang="de">Deutsch</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+<!-- Globo fotorrealista (texturas NASA, Three.js): decorativo, numa faixa própria (nenhum texto por cima).
+     Imagem estática com "Reduzir movimento" ou sem WebGL. Arquivos em assets/earth/ (créditos em assets/earth/ATTRIBUTION.md). -->
+<div class="orbit">
+  <div class="globe" id="globe" aria-hidden="true" data-rz-globe data-fit="0.88" data-route="0" data-orbit='{"progress":0.38,"sats":[{"id":1,"color":"#FF8A7A","size":13},{"id":2,"color":"#765BFF","size":10.5},{"id":3,"color":"#FFC861","size":8},{"id":4,"color":"#00C8FF","size":7},{"id":5,"paid":true},{"id":6,"paid":true}]}'></div>
+  <p class="orbit-cap"><span class="tag" data-i18n="orb_tag">Simulation</span><span data-i18n="orb_cap">Debt orbit with example debts</span><span><i class="l1"></i><span data-i18n="orb_l1">Debt (size = balance)</span></span><span><i class="l2"></i><span data-i18n="orb_l2">Paid off</span></span><span><i class="l3"></i><span data-i18n="orb_l3">Your route to 0</span></span></p>
+</div>
+
+<!-- 1. HERO -->
+<section class="band hero">
+  <div class="wrap hgrid">
+    <div>
+      <div class="kicker"><i></i><span data-i18n="k_h">Monthly guide and debt plan for iPhone</span></div>
+      <h1 data-i18n="h1">Protect the month first. <em>Then</em> plan the route to zero.</h1>
+      <p class="sub" data-i18n="sub">Rota Zero is a guide to the whole month. It sets aside <b>housing, food, utilities, phone and transport</b>, adjusts to how you earn, and only then builds the debt plan: which debt first, how much to each, and what to offer creditors when the minimums do not fit.</p>
+      <!-- LINK DA APP STORE: cole o link real em APP_STORE_URL no <script> do fim da página. -->
+      <a class="badge" href="#appstore" data-store="hero" data-i18n-aria="badge_a" aria-label="Download Rota Zero on the App Store"><svg viewBox="0 0 120 40" aria-hidden="true"><use href="#badge"/></svg></a>
+      <ul class="notes">
+        <li><svg width="16" height="16" aria-hidden="true" style="color:var(--teal-t)"><use href="#i-check"/></svg><span data-i18n="n1">Free download</span></li>
+        <li><svg width="16" height="16" aria-hidden="true" style="color:var(--violet-t)"><use href="#i-star"/></svg><span class="prem-note" data-i18n="n2">Premium from {m}/month, billed yearly</span></li>
+        <li><svg width="16" height="16" aria-hidden="true" style="color:var(--cyan-t)"><use href="#i-lock"/></svg><span data-i18n="n3">No bank login</span></li>
+      </ul>
+    </div>
+    <figure style="margin:0">
+      <div class="device" role="img" data-i18n-aria="mock_a" aria-label="Rota Zero dashboard with simulated numbers: projected debt-free date with a progress ring, the month's income split into essentials, debts, leisure and buffer, upcoming due dates and shortcuts to the tools.">
+        <div class="phone"><div class="screen" aria-hidden="true">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><svg width="40" height="12" viewBox="0 0 40 12"><rect x="0" y="6" width="3" height="5" rx="1" fill="currentColor"/><rect x="5" y="4" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2" width="3" height="9" rx="1" fill="currentColor"/><rect x="21" y="1" width="17" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="23" y="3" width="11" height="6" rx="1.5" fill="currentColor"/></svg></div>
+          <div class="s-top"><div><div class="s-k" data-i18n="m_hi">Good evening</div><b data-i18n="m_title">Your month</b></div><span class="tag" data-i18n="simtag">Simulation</span></div>
+          <div class="s-card s-zero">
+            <svg class="s-ring" width="70" height="70" viewBox="0 0 70 70"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00C8FF"/><stop offset="1" stop-color="#765BFF"/></linearGradient></defs><circle cx="35" cy="35" r="29" fill="none" stroke="rgba(148,163,184,.22)" stroke-width="8"/><circle id="m-ring" cx="35" cy="35" r="29" fill="none" stroke="url(#rg)" stroke-width="8" stroke-linecap="round" stroke-dasharray="182.2" stroke-dashoffset="149" transform="rotate(-90 35 35)"/><text id="m-pct" x="35" y="39.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">18%</text></svg>
+            <div><div class="s-k" data-i18n="m_zero">Debt zero in</div><div class="d" data-i18n="m_date">Aug 2029</div><div class="p" data-i18n="m_paid">of the route covered</div></div>
+          </div>
+          <div class="s-card">
+            <div class="s-top"><span class="s-k" data-i18n="m_inc">Income this month</span><b class="s-val" id="m-income" style="font-size:14px"></b></div>
+            <div class="s-bar wait" id="m-bar"></div>
+            <div class="s-leg" id="m-leg"></div>
+          </div>
+          <div class="s-card" style="padding-block:8px">
+            <div class="s-k" data-i18n="m_next">Coming up</div>
+            <div id="m-due"></div>
+          </div>
+          <div class="s-mods" id="m-mods"></div>
+          <div class="s-tabs" id="m-tabs"></div>
+        </div></div>
+      </div>
+      <figcaption class="cap" data-i18n="cap">Simulation with example numbers. Not a real person's data.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 2. PERFIL -->
+<section class="band alt" id="profile">
+  <div class="wrap">
+    <div class="kicker"><i></i><span data-i18n="k_pf">Your profile</span></div>
+    <h2 data-i18n="h_pf">The same debt does not weigh the same on every income.</h2>
+    <p class="lead" data-i18n="p_pf">A teacher on a fixed salary, a house cleaner paid by the day, a hairdresser, a small farmer paid at harvest and a business owner have different credit limits, rates and taxes, from the government and from the bank. Rota Zero asks how you earn and adjusts the income it counts, the safety reserve, the taxes treated as essential and the order of negotiation.</p>
+    <ul class="chips" data-i18n="pf_l"><li><b>Employee (W-2)</b><span>Net pay that actually reaches your account, after withholding.</span></li><li><b>Government employee</b><span>Stable pay; a smaller reserve goal and the payroll options that apply to the public sector.</span></li><li><b>Self-employed and gig work</b><span>Cleaners, hairdressers, drivers, freelancers: the plan uses your weakest months, and quarterly estimated taxes count as essential.</span></li><li><b>Small business owner</b><span>Business and household money kept apart; debts with collateral are flagged before the rest.</span></li><li><b>Farmer</b><span>An annual plan by harvest, with payments matched to the months money comes in.</span></li><li><b>Retiree</b><span>Benefit income, plus an explanation of which protections Social Security has against private creditors.</span></li><li><b>Between jobs</b><span>Only what really comes in, marked as temporary, with no reserve goal for now.</span></li></ul>
+    <div class="grid4 rules">
+      <div class="card" style="--c:var(--cyan)" data-i18n="r1"><b>Fixed pay</b><span>Counts the net amount that reaches your account. Reserve goal: 3 months.</span></div>
+      <div class="card" style="--c:var(--amber)" data-i18n="r2"><b>Variable income</b><span>Counts the average of your 3 weakest months of the last 12. Reserve goal: 6 months.</span></div>
+      <div class="card" style="--c:var(--teal)" data-i18n="r3"><b>Seasonal income</b><span>Harvest income minus production costs, divided by 12, with a month-by-month cash calendar.</span></div>
+      <div class="card" style="--c:var(--violet)" data-i18n="r4"><b>Benefits and pensions</b><span>Counts the net benefit and explains the protections that apply where you live.</span></div>
+    </div>
+    <p class="note"><svg width="20" height="20" aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="pf_note">What never changes with the profile: the essentials of your home come first, for everyone. The profile adjusts the plan around them, never the other way around.</span></p>
+  </div>
+</section>
+
+<!-- 3. ESSENCIAIS PRIMEIRO -->
+<section class="band" id="essentials">
+  <div class="wrap">
+    <div class="kicker"><i></i><span data-i18n="k_e">The core rule</span></div>
+    <h2 data-i18n="h_e">Housing, food and the lights come before any debt.</h2>
+    <p class="lead" data-i18n="p_e">Most debt plans start with the debts. Rota Zero starts with the month. You enter your net income and what it costs to live; the plan only uses what is left, never more. You can always choose to use less.</p>
+    <ol class="flow">
+      <li><span class="n" style="--c:var(--cyan)">1</span><div data-i18n="f1">Income<span>As your profile counts it</span></div></li>
+      <li><span class="n" style="--c:var(--teal)">2</span><div data-i18n="f2">Essentials<span>Protected first, the same for everyone</span></div></li>
+      <li><span class="n" style="--c:var(--amber)">3</span><div data-i18n="f3">Reserve and leisure<span>An optional buffer and a leisure cap</span></div></li>
+      <li><span class="n" style="--c:var(--violet)">4</span><div data-i18n="f4">Debts<span>The plan never goes above this</span></div></li>
+    </ol>
+    <ul class="ess" data-i18n="e_l"><li style='--c:var(--violet)'><i></i>Rent or mortgage</li><li style='--c:var(--cyan)'><i></i>Water, power, heating gas</li><li style='--c:var(--teal)'><i></i>Food and cleaning</li><li style='--c:var(--cyan)'><i></i>Phone and internet</li><li style='--c:var(--amber)'><i></i>Transport to work</li><li style='--c:var(--coral)'><i></i>Health and medicine</li><li style='--c:var(--violet)'><i></i>School or childcare</li><li style='--c:var(--teal)'><i></i>Taxes your work depends on</li></ul>
+  </div>
+</section>
+
+<!-- 4. PLANO E NEGOCIAÇÃO -->
+<section class="band alt" id="plan">
+  <div class="wrap split">
+    <div>
+      <div class="kicker"><i></i><span data-i18n="k_n">Debt plan and negotiation</span></div>
+      <h2 data-i18n="h_n">A route to zero that fits what is left.</h2>
+      <p class="lead" data-i18n="p_n">With the month protected, Rota Zero builds the plan: Avalanche (least interest) or Snowball (quick wins), how much to pay on each debt, and a projected debt-free date compared with paying only the minimums.</p>
+      <ul class="ticks" data-i18n="l_n"><li><svg width='20' height='20' aria-hidden='true'><use href='#i-check'/></svg><span>If what is left is less than the minimums, negotiation mode splits it among creditors and shows what to offer each one per month.</span></li><li><svg width='20' height='20' aria-hidden='true'><use href='#i-check'/></svg><span>Debts that threaten essentials come first: past-due rent, a utility at risk of shutoff, the car you work with. Then the highest rates.</span></li><li><svg width='20' height='20' aria-hidden='true'><use href='#i-check'/></svg><span>Scripts come filled in with that amount and explain that it was calculated after basic living costs. The app never contacts anyone for you.</span></li></ul>
+    </div>
+    <div class="card">
+      <div class="neg-h"><b data-i18n="n_t">Negotiation mode</b><span class="tag" data-i18n="simtag">Simulation</span></div>
+      <div class="neg-s" data-i18n="n_s"><div>Available for debts<b>$520</b></div><div>Minimums add up to<b>$690</b></div></div>
+      <div class="s-k mute small" style="margin-bottom:4px" data-i18n="n_k">What to offer each creditor per month</div>
+      <ul class="rows" data-i18n="n_rows"><li><i style='background:var(--cyan)'></i><span>Electric bill, past due<small>Shutoff risk</small></span><b>$70</b></li><li><i style='background:var(--violet)'></i><span>Car loan<small>Needed for work</small></span><b>$260</b></li><li><i style='background:var(--coral)'></i><span>Credit card<small>Highest APR</small></span><b>$140</b></li><li><i style='background:var(--amber)'></i><span>Store card</span><b>$50</b></li></ul>
+      <p class="quote" data-i18n="n_q">“I can pay $140 a month. This amount was calculated after covering my basic living costs: housing, food, utilities and transportation to work.”</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. FERRAMENTAS -->
+<section class="band" id="tools">
+  <div class="wrap">
+    <div class="kicker"><i></i><span data-i18n="k_t">Tools for the month</span></div>
+    <h2 data-i18n="h_t">Every big expense of the month, with its own calculator.</h2>
+    <p class="lead" data-i18n="p_t">Each tool turns a real expense into a number for the essentials, so the debt plan starts from the month you actually live. Example values are always labeled, and you can edit every assumption.</p>
+    <div class="grid3" style="margin-top:28px">
+      <article class="card tool"><div class="top"><span class="ico" style="--c:var(--teal)"><svg aria-hidden="true"><use href="#i-cart"/></svg></span></div><div data-i18n="t1"><h3>Food and shopping list</h3><p>A budget per person in your home, a mixed strategy (monthly stock-up, weekly fresh produce, meat bought on sale and frozen) and a list that compares by unit price, with price history.</p></div></article>
+      <article class="card tool"><div class="top"><span class="ico" style="--c:var(--amber)"><svg aria-hidden="true"><use href="#i-fuel"/></svg></span></div><div data-i18n="t2"><h3>Fuel</h3><p>Cost per mile and per month from your car's consumption and the price you pay, so the tank becomes a predictable essential.</p></div></article>
+      <article class="card tool"><div class="top"><span class="ico" style="--c:var(--cyan)"><svg aria-hidden="true"><use href="#i-bus"/></svg></span></div><div data-i18n="t3"><h3>Transport</h3><p>Bus, subway, train, ride apps or your own car, side by side per month, including passes, parking, insurance and maintenance. Ride app prices are estimates; check them in the app.</p></div></article>
+      <article class="card tool"><div class="top"><span class="ico" style="--c:var(--violet)"><svg aria-hidden="true"><use href="#i-home"/></svg></span></div><div data-i18n="t4"><h3>Housing: rent or buy</h3><p>Compares renting with a mortgage using editable assumptions. A care rule checks that the payment fits after essentials and the debt plan, with a reserve left over.</p></div></article>
+      <article class="card tool"><div class="top"><span class="ico" style="--c:var(--cyan)"><svg aria-hidden="true"><use href="#i-wifi"/></svg></span></div><div data-i18n="t5"><h3>Phone and internet</h3><p>Estimates how many GB you really use away from Wi-Fi and the plan type that covers it at the lowest cost. No carrier is recommended.</p></div></article>
+      <article class="card tool"><div class="top"><span class="ico" style="--c:var(--coral)"><svg aria-hidden="true"><use href="#i-cup"/></svg></span></div><div data-i18n="t6"><h3>Leisure with a cap</h3><p>A monthly cap taken from what is left after essentials, and how the debt-free date moves if you change it. Includes a cookout calculator. Cutting leisure to zero rarely lasts.</p></div></article>
+      <article class="card tool wide"><div class="top"><span class="ico" style="--c:var(--violet)"><svg aria-hidden="true"><use href="#i-bank"/></svg></span><span class="tag v" data-i18n="t7_tag">Brazil only</span></div><div data-i18n="t7"><h3>Bank comparator</h3><p>In Brazil, average rates by institution from public Banco Central data. In the US, the app shows where to compare offers and what to check: APR, fees and the total cost in writing. Averages are never the rate offered to you.</p></div></article>
+    </div>
+    <div class="grid2 spot">
+      <div class="card">
+        <div class="neg-h"><b data-i18n="sp1_t">Shopping list</b><span class="tag" data-i18n="simtag">Simulation</span></div>
+        <ul class="list" data-i18n="sp1_rows"><li><span class='box on'></span><span>Whole chicken<small>5 lb</small></span><b>$7.45<span class='pk'>$1.49/lb</span></b></li><li><span class='box on'></span><span>Chuck roast, family pack<small>4 lb</small></span><b>$23.96<span class='pk'>$5.99/lb</span></b></li><li><span class='box'></span><span>Eggs<small>18 count</small></span><b>$4.29<span class='pk'>$0.24 each</span></b></li><li><span class='box'></span><span>Rice<small>10 lb</small></span><b>$8.99<span class='pk'>$0.90/lb</span></b></li></ul>
+        <div class="meter"><i id="l-meter" style="width:7%"></i></div>
+        <p class="small mute" style="margin:8px 0 0" data-i18n="sp1_tot">$44.69 of a $640 monthly food budget</p>
+      </div>
+      <div class="card">
+        <div class="neg-h"><b data-i18n="sp2_t">Getting to work, per month</b><span class="tag" data-i18n="simtag">Simulation</span></div>
+        <ul class="bars" id="tr-bars"></ul>
+        <p class="small mute" style="margin:12px 0 0" data-i18n="sp2_n">Simulated example for a 22-workday month. Your fares and distances change the result.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PREMIUM (preços no objeto PRICES, no fim da página) -->
+<section class="band alt" id="premium">
+  <div class="wrap">
+    <div class="kicker"><i></i><span data-i18n="k_p">Free and Premium</span></div>
+    <h2 data-i18n="h_p">Free covers the month and the plan. Premium adds the full guide.</h2>
+    <p class="lead" data-i18n="p_p">Start free, with no time limit. Subscribe only if the extra tools help, monthly or yearly, and cancel whenever you want.</p>
+    <div class="plans">
+      <div class="card plan">
+        <h3 data-i18n="free_t">Free</h3>
+        <div class="price" id="pr-free"></div>
+        <div class="per" data-i18n="free_n">Not a trial. No time limit.</div>
+        <ul data-i18n="free_l"><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Profile, essentials and the amount for debts</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Up to 3 debts</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Avalanche and Snowball</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Projected debt-free date</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Food budget</span></li></ul>
+      </div>
+      <div class="card plan" id="plan-m">
+        <h3 data-i18n="pm_t">Premium monthly</h3>
+        <div class="price" id="pr-m"></div>
+        <div class="per" data-i18n="pm_per">per month, renews monthly</div>
+        <div class="trial" id="tr-m" hidden></div>
+        <ul data-i18n="prem_l"><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Everything in Free</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Unlimited debts</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Negotiation mode with an amount per creditor</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Filled-in negotiation scripts</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>All tools: shopping list, fuel, transport, housing, phone, leisure</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Reminders, Face ID lock, export</span></li></ul>
+        <a class="btn s" href="#appstore" data-store="plan-m" data-i18n="buy">Available in the iPhone app</a>
+      </div>
+      <div class="card plan best" id="plan-a">
+        <span class="save" id="save-a"></span>
+        <h3 data-i18n="pa_t">Premium annual</h3>
+        <div class="price" id="pr-a"></div>
+        <div class="per" data-i18n="pa_per">per year, renews yearly</div>
+        <div class="calc" id="calc-a"></div>
+        <div class="trial" id="tr-a" hidden></div>
+        <ul data-i18n="prem_l2"><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Everything in Premium monthly</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>One payment a year</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>The lowest price per month</span></li></ul>
+        <a class="btn p" href="#appstore" data-store="plan-a" data-i18n="buy">Available in the iPhone app</a>
+      </div>
+    </div>
+    <div class="terms">
+      <p data-i18n="sub_1">Premium is an auto-renewable subscription sold by Apple. Payment is charged to your Apple Account when you confirm the purchase. It renews automatically at the same price and period unless you cancel at least 24 hours before the current period ends.</p>
+      <p data-i18n="sub_2">To cancel: iPhone Settings > your name > Subscriptions > Rota Zero. Cancelling stops the next renewal; Premium stays active until the end of the period you already paid for. Refunds are handled by Apple. Use “Restore Purchases” in the app on a new iPhone.</p>
+      <p id="sub-trial" hidden></p>
+      <p data-i18n="sub_3">Prices shown are suggested App Store prices and may vary by country, taxes and Apple's price tiers. The final price is the one shown on the App Store before you confirm.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. PRIVACIDADE -->
+<section class="band" id="privacy">
+  <div class="wrap split">
+    <div>
+      <div class="kicker"><i></i><span data-i18n="k_v">Privacy</span></div>
+      <h2 data-i18n="h_v">Your numbers stay on your iPhone.</h2>
+      <ul class="priv grid2" style="gap:20px">
+        <li><span class="ico" style="--c:var(--cyan)"><svg aria-hidden="true"><use href="#i-nobank"/></svg></span><div data-i18n="v1"><b>No bank connection</b><span>You type the numbers. The app never asks for bank logins or account access.</span></div></li>
+        <li><span class="ico" style="--c:var(--violet)"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><div data-i18n="v2"><b>No account, no server</b><span>Profile, income, essentials, debts and lists are stored only on the device.</span></div></li>
+        <li><span class="ico" style="--c:var(--teal)"><svg aria-hidden="true"><use href="#i-eye"/></svg></span><div data-i18n="v3"><b>No analytics, no tracking</b><span>No tracking SDKs and no profile of you, in the app or across other apps.</span></div></li>
+        <li><span class="ico" style="--c:var(--amber)"><svg aria-hidden="true"><use href="#i-face"/></svg></span><div data-i18n="v4"><b>Face ID by iOS</b><span>With Premium, you can lock the app. iOS checks your face; the app only gets a yes or no.</span></div></li>
+      </ul>
+    </div>
+    <div class="card label">
+      <div class="s-k mute small" data-i18n="lab_t">App Privacy</div>
+      <div class="h" data-i18n="lab_v">Data Not Collected</div>
+      <p class="small mute" style="margin:6px 0 0" data-i18n="lab_n">The privacy label we declare on the App Store.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section class="band alt" id="faq">
+  <div class="wrap" style="max-width:820px">
+    <h2 data-i18n="h_f">Questions</h2>
+    <div data-i18n="faq"><details><summary>Is Rota Zero free?</summary><p>Yes. The download is free and the free version is not a trial: profile, essentials, the amount available for debts, up to 3 debts, both strategies, the projected debt-free date and the food budget.</p></details><details><summary>How do the monthly and annual plans work? How do I cancel?</summary><p>Both are auto-renewing subscriptions sold by Apple. Monthly renews every month; annual renews every year and costs less per month. Cancel any time in iPhone Settings &gt; your name &gt; Subscriptions, at least 24 hours before renewal. Premium stays active until the end of the paid period.</p></details><details><summary>Why does the app ask how I earn?</summary><p>Because the same debt does not weigh the same on every income. A fixed salary, income that changes month to month and income that arrives at harvest need different reserves and a different order of payments. The profile adjusts that. Your essentials stay protected for every profile.</p></details><details><summary>What happens if the minimums do not fit?</summary><p>The app switches to negotiation mode. It splits the amount available among your creditors, starting with debts that threaten essentials, and shows how much to offer each one. You make the calls; the app does not contact anyone.</p></details><details><summary>Does the bank comparator work in my country?</summary><p>The comparator with average rates per institution is available in Brazil, using public Banco Central data. In the US, Portugal and Germany the app explains where to compare offers and what to check before moving a debt.</p></details><details><summary>Do I need to connect my bank? Where is my data?</summary><p>No bank connection of any kind. Everything you enter stays on your iPhone. There is no account and no server, so we never receive your numbers.</p></details><details><summary>Is the debt-free date guaranteed?</summary><p>No. It is a projection based on the numbers you enter and assumes you keep paying the planned amount. Rates, fees and your budget can change, so treat it as a guide and update it when things change.</p></details><details><summary>Is this financial advice?</summary><p>No. Rota Zero is an educational tool, not financial advice. It does not lend money, settle debts or contact creditors. For personal guidance, consider a nonprofit credit counselor.</p></details></div>
+  </div>
+</section>
+
+<!-- 9. FINAL -->
+<section class="band final">
+  <div class="wrap">
+    <h2 data-i18n="h_z">Start with the month, not with the debts.</h2>
+    <p class="lead" data-i18n="p_z">Download free, set your profile and essentials, and see what is left for the plan. Subscribe only if the extra tools help.</p>
+    <a class="badge" href="#appstore" data-store="final" data-i18n-aria="badge_a" aria-label="Download Rota Zero on the App Store"><svg viewBox="0 0 120 40" aria-hidden="true"><use href="#badge"/></svg></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo" style="font-size:17px">Rota Zero</div>
+    <nav data-i18n-aria="f_nav" aria-label="Legal and support">
+      <a href="privacy.html" data-page="privacy.html" data-i18n="f_priv">Privacy</a>
+      <a href="terms.html" data-page="terms.html" data-i18n="f_terms">Terms</a>
+      <a href="support.html" data-page="support.html" data-i18n="f_sup">Support</a>
+    </nav>
+    <p class="disc" data-i18n="f_disc">Rota Zero is an educational tool, not financial advice. It is not a debt relief service, a lender or a credit counselor. All projections are simulations based on the data you enter and are not guaranteed.</p>
+    <p class="small" lang="en">Earth imagery: NASA Visible Earth / NASA Earth Observatory (Blue Marble, Black Marble), public domain. <a href="assets/earth/ATTRIBUTION.md">Credits</a></p>
+    <p class="small">&copy; <span id="yr">2026</span> Rota Zero. <span data-i18n="f_tm">Apple, the Apple logo, iPhone, Face ID and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</span></p>
+  </div>
+</footer>
+
+<script>
+var I18N={};
+I18N["en"]={
+title:"Rota Zero: Monthly Budget and Debt Payoff Plan for iPhone",
+desc:"A guide to the whole month. Rota Zero protects housing, food, utilities and transport first, adapts to how you earn, then builds a debt plan and negotiation amounts with what is left. No bank login.",
+sel:"Language",nav_a:"Sections",nav_1:"Your profile",nav_2:"Tools",nav_3:"Premium",nav_4:"FAQ",
+badge_s:"Download on the",badge_a:"Download Rota Zero on the App Store",
+k_h:"Monthly guide and debt plan for iPhone",
+h1:"Protect the month first. <em>Then</em> plan the route to zero.",
+sub:"Rota Zero is a guide to the whole month. It sets aside <b>housing, food, utilities, phone and transport</b>, adjusts to how you earn, and only then builds the debt plan: which debt first, how much to each, and what to offer creditors when the minimums do not fit.",
+n1:"Free download",n2:"Premium from {m}/month, billed yearly",n3:"No bank login",
+mock_a:"Rota Zero dashboard with simulated numbers: projected debt-free date with a progress ring, the month's income split into essentials, debts, leisure and buffer, upcoming due dates and shortcuts to the tools.",
+simtag:"Simulation",
+m_hi:"Good evening",m_title:"Your month",m_zero:"Debt zero in",m_date:"Aug 2029",m_paid:"of the route covered",m_inc:"Income this month",m_next:"Coming up",
+orb_tag:"Simulation",orb_cap:"Debt orbit with example debts",orb_l1:"Debt (size = balance)",orb_l2:"Paid off",orb_l3:"Your route to 0",
+cap:"Simulation with example numbers. Not a real person's data.",
+mock:{pct:18,lpct:7,
+ parts:[["Essentials","teal",2080],["Debts","violet",720],["Leisure","amber",96],["Buffer","cyan",304]],
+ due:[["Credit card","Due Dec 12",140],["Car loan","Due Dec 15",260]],
+ mods:["Food","Fuel","Transit","Housing","Phone","Leisure"],
+ tabs:["Plan","Essentials","Debts","Negotiate","Tools"],
+ tr:[["Bus and subway pass",132],["Ride app, 2 trips a day",380],["Own car, all costs",640]]},
+k_pf:"Your profile",
+h_pf:"The same debt does not weigh the same on every income.",
+p_pf:"A teacher on a fixed salary, a house cleaner paid by the day, a hairdresser, a small farmer paid at harvest and a business owner have different credit limits, rates and taxes, from the government and from the bank. Rota Zero asks how you earn and adjusts the income it counts, the safety reserve, the taxes treated as essential and the order of negotiation.",
+pf_l:"<li><b>Employee (W-2)</b><span>Net pay that actually reaches your account, after withholding.</span></li><li><b>Government employee</b><span>Stable pay; a smaller reserve goal and the payroll options that apply to the public sector.</span></li><li><b>Self-employed and gig work</b><span>Cleaners, hairdressers, drivers, freelancers: the plan uses your weakest months, and quarterly estimated taxes count as essential.</span></li><li><b>Small business owner</b><span>Business and household money kept apart; debts with collateral are flagged before the rest.</span></li><li><b>Farmer</b><span>An annual plan by harvest, with payments matched to the months money comes in.</span></li><li><b>Retiree</b><span>Benefit income, plus an explanation of which protections Social Security has against private creditors.</span></li><li><b>Between jobs</b><span>Only what really comes in, marked as temporary, with no reserve goal for now.</span></li>",
+r1:"<b>Fixed pay</b><span>Counts the net amount that reaches your account. Reserve goal: 3 months.</span>",
+r2:"<b>Variable income</b><span>Counts the average of your 3 weakest months of the last 12. Reserve goal: 6 months.</span>",
+r3:"<b>Seasonal income</b><span>Harvest income minus production costs, divided by 12, with a month-by-month cash calendar.</span>",
+r4:"<b>Benefits and pensions</b><span>Counts the net benefit and explains the protections that apply where you live.</span>",
+pf_note:"What never changes with the profile: the essentials of your home come first, for everyone. The profile adjusts the plan around them, never the other way around.",
+k_e:"The core rule",
+h_e:"Housing, food and the lights come before any debt.",
+p_e:"Most debt plans start with the debts. Rota Zero starts with the month. You enter your net income and what it costs to live; the plan only uses what is left, never more. You can always choose to use less.",
+f1:"Income<span>As your profile counts it</span>",
+f2:"Essentials<span>Protected first, the same for everyone</span>",
+f3:"Reserve and leisure<span>An optional buffer and a leisure cap</span>",
+f4:"Debts<span>The plan never goes above this</span>",
+e_l:"<li style='--c:var(--violet)'><i></i>Rent or mortgage</li><li style='--c:var(--cyan)'><i></i>Water, power, heating gas</li><li style='--c:var(--teal)'><i></i>Food and cleaning</li><li style='--c:var(--cyan)'><i></i>Phone and internet</li><li style='--c:var(--amber)'><i></i>Transport to work</li><li style='--c:var(--coral)'><i></i>Health and medicine</li><li style='--c:var(--violet)'><i></i>School or childcare</li><li style='--c:var(--teal)'><i></i>Taxes your work depends on</li>",
+k_n:"Debt plan and negotiation",
+h_n:"A route to zero that fits what is left.",
+p_n:"With the month protected, Rota Zero builds the plan: Avalanche (least interest) or Snowball (quick wins), how much to pay on each debt, and a projected debt-free date compared with paying only the minimums.",
+l_n:"<li><svg width='20' height='20' aria-hidden='true'><use href='#i-check'/></svg><span>If what is left is less than the minimums, negotiation mode splits it among creditors and shows what to offer each one per month.</span></li><li><svg width='20' height='20' aria-hidden='true'><use href='#i-check'/></svg><span>Debts that threaten essentials come first: past-due rent, a utility at risk of shutoff, the car you work with. Then the highest rates.</span></li><li><svg width='20' height='20' aria-hidden='true'><use href='#i-check'/></svg><span>Scripts come filled in with that amount and explain that it was calculated after basic living costs. The app never contacts anyone for you.</span></li>",
+n_t:"Negotiation mode",
+n_s:"<div>Available for debts<b>$520</b></div><div>Minimums add up to<b>$690</b></div>",
+n_k:"What to offer each creditor per month",
+n_rows:"<li><i style='background:var(--cyan)'></i><span>Electric bill, past due<small>Shutoff risk</small></span><b>$70</b></li><li><i style='background:var(--violet)'></i><span>Car loan<small>Needed for work</small></span><b>$260</b></li><li><i style='background:var(--coral)'></i><span>Credit card<small>Highest APR</small></span><b>$140</b></li><li><i style='background:var(--amber)'></i><span>Store card</span><b>$50</b></li>",
+n_q:"“I can pay $140 a month. This amount was calculated after covering my basic living costs: housing, food, utilities and transportation to work.”",
+k_t:"Tools for the month",
+h_t:"Every big expense of the month, with its own calculator.",
+p_t:"Each tool turns a real expense into a number for the essentials, so the debt plan starts from the month you actually live. Example values are always labeled, and you can edit every assumption.",
+t1:"<h3>Food and shopping list</h3><p>A budget per person in your home, a mixed strategy (monthly stock-up, weekly fresh produce, meat bought on sale and frozen) and a list that compares by unit price, with price history.</p>",
+t2:"<h3>Fuel</h3><p>Cost per mile and per month from your car's consumption and the price you pay, so the tank becomes a predictable essential.</p>",
+t3:"<h3>Transport</h3><p>Bus, subway, train, ride apps or your own car, side by side per month, including passes, parking, insurance and maintenance. Ride app prices are estimates; check them in the app.</p>",
+t4:"<h3>Housing: rent or buy</h3><p>Compares renting with a mortgage using editable assumptions. A care rule checks that the payment fits after essentials and the debt plan, with a reserve left over.</p>",
+t5:"<h3>Phone and internet</h3><p>Estimates how many GB you really use away from Wi-Fi and the plan type that covers it at the lowest cost. No carrier is recommended.</p>",
+t6:"<h3>Leisure with a cap</h3><p>A monthly cap taken from what is left after essentials, and how the debt-free date moves if you change it. Includes a cookout calculator. Cutting leisure to zero rarely lasts.</p>",
+t7_tag:"Brazil only",
+t7:"<h3>Bank comparator</h3><p>In Brazil, average rates by institution from public Banco Central data. In the US, the app shows where to compare offers and what to check: APR, fees and the total cost in writing. Averages are never the rate offered to you.</p>",
+sp1_t:"Shopping list",
+sp1_rows:"<li><span class='box on'></span><span>Whole chicken<small>5 lb</small></span><b>$7.45<span class='pk'>$1.49/lb</span></b></li><li><span class='box on'></span><span>Chuck roast, family pack<small>4 lb</small></span><b>$23.96<span class='pk'>$5.99/lb</span></b></li><li><span class='box'></span><span>Eggs<small>18 count</small></span><b>$4.29<span class='pk'>$0.24 each</span></b></li><li><span class='box'></span><span>Rice<small>10 lb</small></span><b>$8.99<span class='pk'>$0.90/lb</span></b></li>",
+sp1_tot:"$44.69 of a $640 monthly food budget",
+sp2_t:"Getting to work, per month",
+sp2_n:"Simulated example for a 22-workday month. Your fares and distances change the result.",
+k_p:"Free and Premium",
+h_p:"Free covers the month and the plan. Premium adds the full guide.",
+p_p:"Start free, with no time limit. Subscribe only if the extra tools help, monthly or yearly, and cancel whenever you want.",
+free_t:"Free",free_n:"Not a trial. No time limit.",
+free_l:"<li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Profile, essentials and the amount for debts</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Up to 3 debts</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Avalanche and Snowball</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Projected debt-free date</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Food budget</span></li>",
+pm_t:"Premium monthly",pm_per:"per month, renews monthly",
+pa_t:"Premium annual",pa_per:"per year, renews yearly",
+pa_calc:"{a} ÷ 12 = {m} per month",pa_save:"Save {p}% vs. monthly",
+trial:"{n}-day free trial, then the price above",
+prem_l:"<li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Everything in Free</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Unlimited debts</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Negotiation mode with an amount per creditor</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Filled-in negotiation scripts</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>All tools: shopping list, fuel, transport, housing, phone, leisure</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Reminders, Face ID lock, export</span></li>",
+prem_l2:"<li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Everything in Premium monthly</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>One payment a year</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>The lowest price per month</span></li>",
+buy:"Available in the iPhone app",
+sub_1:"Premium is an auto-renewable subscription sold by Apple. Payment is charged to your Apple Account when you confirm the purchase. It renews automatically at the same price and period unless you cancel at least 24 hours before the current period ends.",
+sub_2:"To cancel: iPhone Settings > your name > Subscriptions > Rota Zero. Cancelling stops the next renewal; Premium stays active until the end of the period you already paid for. Refunds are handled by Apple. Use “Restore Purchases” in the app on a new iPhone.",
+sub_trial:"Free trial: {n} days, available once per Apple Account. If you do not cancel at least 24 hours before it ends, it becomes a paid subscription at the price shown.",
+sub_3:"Prices shown are suggested App Store prices and may vary by country, taxes and Apple's price tiers. The final price is the one shown on the App Store before you confirm.",
+k_v:"Privacy",
+h_v:"Your numbers stay on your iPhone.",
+v1:"<b>No bank connection</b><span>You type the numbers. The app never asks for bank logins or account access.</span>",
+v2:"<b>No account, no server</b><span>Profile, income, essentials, debts and lists are stored only on the device.</span>",
+v3:"<b>No analytics, no tracking</b><span>No tracking SDKs and no profile of you, in the app or across other apps.</span>",
+v4:"<b>Face ID by iOS</b><span>With Premium, you can lock the app. iOS checks your face; the app only gets a yes or no.</span>",
+lab_t:"App Privacy",lab_v:"Data Not Collected",lab_n:"The privacy label we declare on the App Store.",
+h_f:"Questions",
+faq:"<details><summary>Is Rota Zero free?</summary><p>Yes. The download is free and the free version is not a trial: profile, essentials, the amount available for debts, up to 3 debts, both strategies, the projected debt-free date and the food budget.</p></details><details><summary>How do the monthly and annual plans work? How do I cancel?</summary><p>Both are auto-renewing subscriptions sold by Apple. Monthly renews every month; annual renews every year and costs less per month. Cancel any time in iPhone Settings &gt; your name &gt; Subscriptions, at least 24 hours before renewal. Premium stays active until the end of the paid period.</p></details><details><summary>Why does the app ask how I earn?</summary><p>Because the same debt does not weigh the same on every income. A fixed salary, income that changes month to month and income that arrives at harvest need different reserves and a different order of payments. The profile adjusts that. Your essentials stay protected for every profile.</p></details><details><summary>What happens if the minimums do not fit?</summary><p>The app switches to negotiation mode. It splits the amount available among your creditors, starting with debts that threaten essentials, and shows how much to offer each one. You make the calls; the app does not contact anyone.</p></details><details><summary>Does the bank comparator work in my country?</summary><p>The comparator with average rates per institution is available in Brazil, using public Banco Central data. In the US, Portugal and Germany the app explains where to compare offers and what to check before moving a debt.</p></details><details><summary>Do I need to connect my bank? Where is my data?</summary><p>No bank connection of any kind. Everything you enter stays on your iPhone. There is no account and no server, so we never receive your numbers.</p></details><details><summary>Is the debt-free date guaranteed?</summary><p>No. It is a projection based on the numbers you enter and assumes you keep paying the planned amount. Rates, fees and your budget can change, so treat it as a guide and update it when things change.</p></details><details><summary>Is this financial advice?</summary><p>No. Rota Zero is an educational tool, not financial advice. It does not lend money, settle debts or contact creditors. For personal guidance, consider a nonprofit credit counselor.</p></details>",
+h_z:"Start with the month, not with the debts.",
+p_z:"Download free, set your profile and essentials, and see what is left for the plan. Subscribe only if the extra tools help.",
+f_nav:"Legal and support",f_priv:"Privacy",f_terms:"Terms",f_sup:"Support",f_imp:"Legal notice (Impressum)",
+f_disc:"Rota Zero is an educational tool, not financial advice. It is not a debt relief service, a lender or a credit counselor. All projections are simulations based on the data you enter and are not guaranteed.",
+f_tm:"Apple, the Apple logo, iPhone, Face ID and App Store are trademarks of Apple Inc., registered in the U.S. and other countries."
+};
+
+I18N["pt-BR"]={
+title:"Rota Zero: guia do mês e plano para sair das dívidas no iPhone",
+desc:"Um guia completo do mês. O Rota Zero protege moradia, comida, contas da casa e transporte primeiro, se adapta ao jeito como você ganha e só depois monta o plano de dívidas e a negociação. Sem login do banco.",
+sel:"Idioma",nav_a:"Seções",nav_1:"Seu perfil",nav_2:"Ferramentas",nav_3:"Premium",nav_4:"Dúvidas",
+badge_s:"Baixar na",badge_a:"Baixar o Rota Zero na App Store",
+k_h:"Guia do mês e plano de dívidas para iPhone",
+h1:"Primeiro o mês protegido. <em>Depois</em>, a rota até o zero.",
+sub:"O Rota Zero é um guia completo do mês. Ele separa <b>moradia, comida, água, luz, gás, telefone e transporte</b>, se adapta ao jeito como você ganha e só então monta o plano: qual dívida primeiro, quanto em cada uma e quanto oferecer aos credores quando as parcelas não cabem.",
+n1:"Download grátis",n2:"Premium a partir de {m}/mês no plano anual",n3:"Sem login do banco",
+mock_a:"Painel do Rota Zero com números simulados: data prevista da dívida zero com anel de progresso, a renda do mês dividida em essenciais, dívidas, lazer e folga, próximos vencimentos e atalhos para as ferramentas.",
+simtag:"Simulação",
+m_hi:"Boa noite",m_title:"Seu mês",m_zero:"Dívida zero em",m_date:"mar. 2029",m_paid:"da rota percorrida",m_inc:"Renda do mês",m_next:"Próximos vencimentos",
+orb_tag:"Simulação",orb_cap:"Órbita da dívida com dívidas de exemplo",orb_l1:"Dívida (tamanho = saldo)",orb_l2:"Quitada",orb_l3:"Sua rota até o 0",
+cap:"Simulação com números de exemplo. Não são dados de uma pessoa real.",
+mock:{pct:22,lpct:11,
+ parts:[["Essenciais","teal",2400],["Dívidas","violet",950],["Lazer","amber",110],["Folga","cyan",340]],
+ due:[["Cartão de crédito","Vence dia 10",520],["Moto do trabalho","Vence dia 15",430]],
+ mods:["Comida","Combustível","Transporte","Moradia","Telefone","Lazer"],
+ tabs:["Plano","Essenciais","Dívidas","Negociar","Ferramentas"],
+ tr:[["Ônibus + metrô",412],["App de corrida, 2 por dia",780],["Carro próprio, tudo somado",1350]]},
+k_pf:"Seu perfil",
+h_pf:"A mesma dívida não pesa igual para todo mundo.",
+p_pf:"O pequeno agricultor é diferente do grande; o servidor público é diferente do pequeno e do grande empresário; a diarista e a cabeleireira são diferentes do professor. Cada um tem o seu limite de crédito, as suas taxas e os seus impostos, no governo e no banco. O Rota Zero pergunta como você ganha e ajusta a renda considerada, a reserva, os impostos que entram como essencial e a ordem de negociação.",
+pf_l:"<li><b>CLT</b><span>Salário líquido que cai na conta. Consignado do Crédito do Trabalhador aparece no comparador.</span></li><li><b>Servidor público</b><span>Renda estável e margem do consignado público explicada.</span></li><li><b>Autônomo</b><span>Diarista, cabeleireira, motorista de app: o plano usa os meses mais fracos e a reserva é maior.</span></li><li><b>MEI</b><span>O DAS entra como essencial, porque atrasar trava o trabalho.</span></li><li><b>Agricultor familiar</b><span>Plano anual pela safra; o custeio rural vem logo depois dos essenciais. Pronaf como orientação.</span></li><li><b>Empresário</b><span>Contas da empresa separadas das da casa; dívida com garantia real sinalizada. Pronampe como orientação.</span></li><li><b>Aposentado</b><span>Benefício líquido e margem do consignado do INSS explicada.</span></li><li><b>Sem renda fixa agora</b><span>Só o que entra de fato, marcado como temporário.</span></li>",
+r1:"<b>Renda fixa</b><span>Conta o líquido que cai na conta, sem INSS, IR e consignado. Meta de reserva: 3 meses.</span>",
+r2:"<b>Renda variável</b><span>Conta a média dos 3 meses mais fracos dos últimos 12. Meta de reserva: 6 meses.</span>",
+r3:"<b>Renda de safra</b><span>Entradas da safra menos os custos de produção, divididas por 12, com calendário de caixa mês a mês.</span>",
+r4:"<b>Benefício</b><span>Conta o benefício líquido e explica o mínimo existencial e as proteções do salário e da aposentadoria.</span>",
+pf_note:"O que o perfil nunca muda: os essenciais da casa vêm primeiro, para todo mundo. O perfil ajusta o plano em volta deles, nunca o contrário.",
+k_e:"A regra central",
+h_e:"Aluguel, comida e a conta de luz vêm antes de qualquer dívida.",
+p_e:"A maioria dos planos começa pelas dívidas. O Rota Zero começa pelo mês. Você informa a renda líquida e quanto custa viver; o plano só usa o que sobra, nunca mais que isso. Você sempre pode escolher usar menos.",
+f1:"Renda<span>Do jeito que o seu perfil conta</span>",
+f2:"Essenciais<span>Protegidos primeiro, iguais para todos</span>",
+f3:"Reserva e lazer<span>Uma folga opcional e um teto de lazer</span>",
+f4:"Dívidas<span>O plano nunca passa disso</span>",
+e_l:"<li style='--c:var(--violet)'><i></i>Aluguel ou prestação da casa</li><li style='--c:var(--cyan)'><i></i>Água, luz e gás de cozinha</li><li style='--c:var(--teal)'><i></i>Comida e limpeza</li><li style='--c:var(--cyan)'><i></i>Telefone e internet</li><li style='--c:var(--amber)'><i></i>Transporte para trabalhar</li><li style='--c:var(--coral)'><i></i>Saúde e remédios</li><li style='--c:var(--violet)'><i></i>Escola ou creche</li><li style='--c:var(--teal)'><i></i>DAS e INSS de quem trabalha por conta</li>",
+k_n:"Plano de dívidas e negociação",
+h_n:"Uma rota até o zero que cabe no que sobra.",
+p_n:"Com o mês protegido, o Rota Zero monta o plano: Avalanche (menos juros) ou Bola de Neve (vitórias rápidas), quanto pagar em cada dívida e a data prevista da dívida zero, comparada com pagar só o mínimo.",
+l_n:"<li><svg width='20' height='20' aria-hidden='true'><use href='#i-check'/></svg><span>Se o que sobra é menor que as parcelas mínimas, o modo negociação divide o valor entre os credores e mostra quanto oferecer a cada um por mês.</span></li><li><svg width='20' height='20' aria-hidden='true'><use href='#i-check'/></svg><span>Primeiro o que ameaça os essenciais: aluguel atrasado, luz com risco de corte, a moto ou o carro de trabalho. Depois, os maiores juros.</span></li><li><svg width='20' height='20' aria-hidden='true'><use href='#i-check'/></svg><span>Os roteiros já vêm com esse valor e explicam que ele respeita o custo de vida essencial. O app nunca fala com ninguém por você.</span></li>",
+n_t:"Modo negociação",
+n_s:"<div>Disponível para dívidas<b>R$ 1.300</b></div><div>Parcelas mínimas somam<b>R$ 1.720</b></div>",
+n_k:"Quanto oferecer a cada credor por mês",
+n_rows:"<li><i style='background:var(--cyan)'></i><span>Conta de luz atrasada<small>Risco de corte</small></span><b>R$ 180</b></li><li><i style='background:var(--violet)'></i><span>Financiamento da moto<small>Ferramenta de trabalho</small></span><b>R$ 420</b></li><li><i style='background:var(--coral)'></i><span>Cartão de crédito<small>Maiores juros</small></span><b>R$ 520</b></li><li><i style='background:var(--amber)'></i><span>Empréstimo pessoal</span><b>R$ 180</b></li>",
+n_q:"“Consigo pagar R$ 520 por mês. Esse valor foi calculado depois de garantir o meu custo de vida essencial: moradia, alimentação, contas da casa e transporte para o trabalho.”",
+k_t:"Ferramentas do mês",
+h_t:"Cada gasto grande do mês, com a sua calculadora.",
+p_t:"Cada ferramenta transforma um gasto real num valor para os essenciais, para o plano de dívidas partir do mês que você vive de verdade. Valores de exemplo vêm sempre marcados, e toda premissa pode ser editada.",
+t1:"<h3>Comida e lista de compras</h3><p>Orçamento por pessoa da casa com a cesta básica do DIEESE como referência, estratégia mista (atacarejo no mês, feira na semana, carne em peça na promoção, porcionada e congelada) e lista com preço por kg ou litro e histórico de preços.</p>",
+t2:"<h3>Combustível</h3><p>Custo por km e por mês com o consumo do seu veículo e o preço que você paga. Compara etanol e gasolina pelo custo por km.</p>",
+t3:"<h3>Transporte</h3><p>Ônibus, metrô, trem, app de corrida ou carro e moto próprios, lado a lado por mês, com IPVA, seguro, manutenção e vale-transporte de quem é CLT. Preço de app é estimativa; confira no aplicativo.</p>",
+t4:"<h3>Moradia: alugar ou financiar</h3><p>Compara aluguel com financiamento (SAC ou Price, MCMV, FGTS) com premissas editáveis. Uma regra de cuidado confere se a parcela cabe depois dos essenciais e do plano de dívidas, com reserva sobrando.</p>",
+t5:"<h3>Telefone e internet</h3><p>Calcula quantos GB você usa fora do Wi-Fi e o tipo de plano (pré, controle, digital, pós) mais barato que cobre. Nenhuma operadora é indicada.</p>",
+t6:"<h3>Lazer com teto</h3><p>Um teto mensal tirado do que sobra depois dos essenciais e o efeito dele na data da dívida zero. Tem calculadora de churrasco. Zerar o lazer raramente dura.</p>",
+t7_tag:"Só no Brasil",
+t7:"<h3>Comparador de bancos</h3><p>Taxas médias por instituição em empréstimo pessoal, consignado, cheque especial, cartão e financiamento de veículo, com dados públicos do Banco Central, e a economia estimada de uma portabilidade. Taxa média não é a taxa oferecida a você.</p>",
+sp1_t:"Lista de compras",
+sp1_rows:"<li><span class='box on'></span><span>Frango inteiro<small>2,5 kg</small></span><b>R$ 27,25<span class='pk'>R$ 10,90/kg</span></b></li><li><span class='box on'></span><span>Acém em peça<small>2 kg</small></span><b>R$ 63,80<span class='pk'>R$ 31,90/kg</span></b></li><li><span class='box'></span><span>Ovos<small>30 unidades</small></span><b>R$ 21,90<span class='pk'>R$ 0,73/un.</span></b></li><li><span class='box'></span><span>Feijão carioca<small>2 kg</small></span><b>R$ 15,80<span class='pk'>R$ 7,90/kg</span></b></li>",
+sp1_tot:"R$ 128,75 de um orçamento de comida de R$ 1.200 no mês",
+sp2_t:"Ir trabalhar, por mês",
+sp2_n:"Exemplo simulado para 22 dias úteis. Tarifas e distâncias da sua cidade mudam o resultado.",
+k_p:"Grátis e Premium",
+h_p:"O grátis cobre o mês e o plano. O Premium completa o guia.",
+p_p:"Comece grátis, sem prazo. Assine só se as ferramentas extras ajudarem, por mês ou por ano, e cancele quando quiser.",
+free_t:"Grátis",free_n:"Não é teste. Sem prazo.",
+free_l:"<li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Perfil, essenciais e valor para dívidas</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Até 3 dívidas</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Avalanche e Bola de Neve</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Data prevista da dívida zero</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Orçamento de comida</span></li>",
+pm_t:"Premium mensal",pm_per:"por mês, renova todo mês",
+pa_t:"Premium anual",pa_per:"por ano, renova todo ano",
+pa_calc:"{a} ÷ 12 = {m} por mês",pa_save:"{p}% mais barato que o mensal",
+trial:"{n} dias grátis, depois o preço acima",
+prem_l:"<li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Tudo do grátis</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Dívidas ilimitadas</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Modo negociação com valor por credor</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Roteiros de negociação preenchidos</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Comparador de bancos e todas as ferramentas</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Lembretes, Face ID e exportar</span></li>",
+prem_l2:"<li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Tudo do Premium mensal</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Um pagamento por ano</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>O menor preço por mês</span></li>",
+buy:"Disponível no app para iPhone",
+sub_1:"O Premium é uma assinatura com renovação automática vendida pela Apple. A cobrança é feita na sua Conta Apple quando você confirma a compra. Ela renova sozinha pelo mesmo preço e período, a não ser que você cancele até 24 horas antes do fim do período atual.",
+sub_2:"Para cancelar: Ajustes do iPhone > seu nome > Assinaturas > Rota Zero. Cancelar interrompe a próxima renovação; o Premium continua ativo até o fim do período já pago. Reembolsos são tratados pela Apple. Num iPhone novo, use “Restaurar compras” no app.",
+sub_trial:"Teste grátis: {n} dias, uma vez por Conta Apple. Se você não cancelar até 24 horas antes do fim, ele vira assinatura paga pelo preço mostrado.",
+sub_3:"Os preços mostrados são os sugeridos para a App Store e podem variar com o país, os impostos e as faixas de preço da Apple. Vale o preço exibido na App Store antes de confirmar.",
+k_v:"Privacidade",
+h_v:"Seus números ficam no seu iPhone.",
+v1:"<b>Sem conexão com o banco</b><span>Você digita os números. O app nunca pede senha do banco nem acesso à conta.</span>",
+v2:"<b>Sem cadastro, sem servidor</b><span>Perfil, renda, essenciais, dívidas e listas ficam só no aparelho.</span>",
+v3:"<b>Sem analytics, sem rastreamento</b><span>Nenhum SDK de rastreamento e nenhum perfil seu, no app ou em outros apps.</span>",
+v4:"<b>Face ID pelo iOS</b><span>No Premium, dá para trancar o app. O iOS confere o rosto; o app só recebe sim ou não.</span>",
+lab_t:"Privacidade do app",lab_v:"Dados não coletados",lab_n:"O rótulo de privacidade que declaramos na App Store.",
+h_f:"Dúvidas",
+faq:"<details><summary>O Rota Zero é grátis?</summary><p>Sim. O download é grátis e a versão grátis não é teste: perfil, essenciais, valor para dívidas, até 3 dívidas, as duas estratégias, a data prevista da dívida zero e o orçamento de comida.</p></details><details><summary>Como funcionam o plano mensal e o anual? Como cancelo?</summary><p>Os dois são assinaturas com renovação automática vendidas pela Apple. O mensal renova todo mês; o anual renova todo ano e sai mais barato por mês. Cancele quando quiser em Ajustes &gt; seu nome &gt; Assinaturas, até 24 horas antes da renovação. O Premium continua ativo até o fim do período pago.</p></details><details><summary>Por que o app pergunta como eu ganho?</summary><p>Porque a mesma dívida não pesa igual para todo mundo. Salário fixo, renda que muda todo mês e renda que chega na safra pedem reservas diferentes e outra ordem de pagamento. O perfil ajusta isso. Os essenciais continuam protegidos em todos os perfis.</p></details><details><summary>E se as parcelas mínimas não couberem?</summary><p>O app entra no modo negociação. Ele divide o valor disponível entre os credores, começando pelas dívidas que ameaçam os essenciais, e mostra quanto oferecer a cada um. Quem liga é você; o app não fala com ninguém.</p></details><details><summary>Como funciona o comparador de bancos?</summary><p>Ele mostra as taxas médias por instituição com base em dados públicos do Banco Central, para cada tipo de crédito, e a economia estimada de uma portabilidade. A taxa média da instituição não é a taxa que ela vai oferecer a você. O comparador existe só no Brasil.</p></details><details><summary>Preciso conectar o banco? Onde ficam os meus dados?</summary><p>Não há conexão com banco de nenhum tipo. Tudo o que você digita fica no seu iPhone. Não há cadastro nem servidor, então nunca recebemos os seus números.</p></details><details><summary>A data da dívida zero é garantida?</summary><p>Não. É uma projeção com base nos números que você informa e supõe que você continue pagando o valor planejado. Juros, tarifas e o orçamento mudam; use como guia e atualize quando algo mudar.</p></details><details><summary>Isso é consultoria financeira?</summary><p>Não. O Rota Zero é uma ferramenta educativa, não é consultoria financeira. Não empresta dinheiro, não quita dívidas e não fala com credores. Para orientação gratuita, procure o Procon, a Defensoria Pública ou o programa de superendividamento do seu estado.</p></details>",
+h_z:"Comece pelo mês, não pelas dívidas.",
+p_z:"Baixe grátis, escolha o perfil, informe os essenciais e veja o que sobra para o plano. Assine só se as ferramentas extras ajudarem.",
+f_nav:"Informações legais e suporte",f_priv:"Privacidade",f_terms:"Termos",f_sup:"Suporte",f_imp:"Impressum (Alemanha)",
+f_disc:"O Rota Zero é uma ferramenta educativa, não é consultoria financeira. Não é serviço de renegociação, não empresta dinheiro e não fala com credores. Todas as projeções são simulações com os dados que você informa e não são garantidas.",
+f_tm:"Apple, o logotipo da Apple, iPhone, Face ID e App Store são marcas da Apple Inc., registradas nos EUA e em outros países."
+};
+
+I18N["pt-PT"]={
+title:"Rota Zero: guia do mês e plano para sair das dívidas no iPhone",
+desc:"Um guia completo do mês. O Rota Zero protege primeiro a casa, a alimentação, as contas e o transporte, adapta-se à forma como ganha e só depois faz o plano das dívidas e a negociação. Sem ligar ao banco.",
+sel:"Idioma",nav_a:"Secções",nav_1:"O seu perfil",nav_2:"Ferramentas",nav_3:"Premium",nav_4:"Perguntas",
+badge_s:"Descarregar na",badge_a:"Descarregar o Rota Zero na App Store",
+k_h:"Guia do mês e plano de dívidas para iPhone",
+h1:"Primeiro o mês protegido. <em>Depois</em>, a rota até ao zero.",
+sub:"O Rota Zero é um guia completo do mês. Reserva <b>a renda ou a prestação da casa, a alimentação, a água, a luz, o gás, as comunicações e o transporte</b>, adapta-se à forma como ganha e só então faz o plano: que dívida primeiro, quanto em cada uma e quanto propor aos credores quando as prestações não cabem.",
+n1:"Descarga gratuita",n2:"Premium desde {m}/mês no plano anual",n3:"Sem ligar ao banco",
+mock_a:"Painel do Rota Zero com números simulados: data prevista da dívida zero com anel de progresso, o rendimento do mês dividido em essenciais, dívidas, lazer e folga, próximos vencimentos e atalhos para as ferramentas.",
+simtag:"Simulação",
+m_hi:"Boa noite",m_title:"O seu mês",m_zero:"Dívida zero em",m_date:"nov. 2028",m_paid:"da rota percorrida",m_inc:"Rendimento do mês",m_next:"Próximos vencimentos",
+orb_tag:"Simulação",orb_cap:"Órbita da dívida com dívidas de exemplo",orb_l1:"Dívida (tamanho = saldo)",orb_l2:"Liquidada",orb_l3:"A sua rota até ao 0",
+cap:"Simulação com números de exemplo. Não são dados de uma pessoa real.",
+mock:{pct:26,lpct:5,
+ parts:[["Essenciais","teal",980],["Dívidas","violet",320],["Lazer","amber",40],["Folga","cyan",110]],
+ due:[["Cartão de crédito","Vence dia 8",140],["Crédito pessoal","Vence dia 20",180]],
+ mods:["Comida","Combustível","Transportes","Casa","Telemóvel","Lazer"],
+ tabs:["Plano","Essenciais","Dívidas","Negociar","Ferramentas"],
+ tr:[["Passe Navegante Metropolitano",40],["TVDE, 2 viagens por dia",210],["Carro próprio, tudo somado",390]]},
+k_pf:"O seu perfil",
+h_pf:"A mesma dívida não pesa igual para toda a gente.",
+p_pf:"O pequeno agricultor é diferente do grande; o funcionário público é diferente do pequeno e do grande empresário; a empregada doméstica e a cabeleireira a recibos verdes são diferentes do professor. Cada um tem o seu limite de crédito, as suas taxas e os seus impostos, no Estado e no banco. O Rota Zero pergunta como ganha e ajusta o rendimento considerado, a reserva, os impostos que entram como essenciais e a ordem de negociação.",
+pf_l:"<li><b>Trabalhador por conta de outrem</b><span>Salário líquido, já sem IRS e Segurança Social.</span></li><li><b>Função pública</b><span>Rendimento estável e meta de reserva mais curta.</span></li><li><b>Trabalhador independente</b><span>Recibos verdes: o plano usa os meses mais fracos e a Segurança Social trimestral entra como essencial.</span></li><li><b>Empresário</b><span>Contas da empresa separadas das de casa; dívidas com garantia real sinalizadas.</span></li><li><b>Agricultor</b><span>Plano anual pela colheita, com as prestações nos meses em que entra dinheiro. Estatuto da Agricultura Familiar como orientação.</span></li><li><b>Reformado</b><span>Pensão líquida e explicação dos limites de penhora e do Complemento Solidário para Idosos.</span></li><li><b>Sem rendimento fixo agora</b><span>Só o que entra de facto, marcado como temporário.</span></li>",
+r1:"<b>Rendimento fixo</b><span>Conta o líquido que entra na conta. Meta de reserva: 3 meses.</span>",
+r2:"<b>Rendimento variável</b><span>Conta a média dos 3 meses mais fracos dos últimos 12. Meta de reserva: 6 meses.</span>",
+r3:"<b>Rendimento sazonal</b><span>Entradas da colheita menos os custos de produção, a dividir por 12, com calendário de tesouraria mês a mês.</span>",
+r4:"<b>Pensões</b><span>Conta a pensão líquida e explica as proteções contra penhora em Portugal.</span>",
+pf_note:"O que o perfil nunca muda: os essenciais da casa vêm primeiro, para toda a gente. O perfil ajusta o plano à volta deles, nunca o contrário.",
+k_e:"A regra central",
+h_e:"A casa, a comida e a luz vêm antes de qualquer dívida.",
+p_e:"A maioria dos planos começa pelas dívidas. O Rota Zero começa pelo mês. Indica o rendimento líquido e quanto custa viver; o plano usa só o que sobra, nunca mais do que isso. Pode sempre escolher usar menos.",
+f1:"Rendimento<span>Como o seu perfil o conta</span>",
+f2:"Essenciais<span>Protegidos primeiro, iguais para todos</span>",
+f3:"Reserva e lazer<span>Uma folga opcional e um teto de lazer</span>",
+f4:"Dívidas<span>O plano nunca passa disto</span>",
+e_l:"<li style='--c:var(--violet)'><i></i>Renda ou prestação da casa</li><li style='--c:var(--cyan)'><i></i>Água, luz e gás</li><li style='--c:var(--teal)'><i></i>Alimentação e limpeza</li><li style='--c:var(--cyan)'><i></i>Telemóvel e internet</li><li style='--c:var(--amber)'><i></i>Transporte para o trabalho</li><li style='--c:var(--coral)'><i></i>Saúde e medicamentos</li><li style='--c:var(--violet)'><i></i>Escola ou creche</li><li style='--c:var(--teal)'><i></i>Segurança Social de quem é independente</li>",
+k_n:"Plano de dívidas e negociação",
+h_n:"Uma rota até ao zero que cabe no que sobra.",
+p_n:"Com o mês protegido, o Rota Zero faz o plano: Avalanche (menos juros) ou Bola de Neve (vitórias rápidas), quanto pagar em cada dívida e a data prevista da dívida zero, comparada com pagar só o mínimo.",
+l_n:"<li><svg width='20' height='20' aria-hidden='true'><use href='#i-check'/></svg><span>Se o que sobra é menor que as prestações mínimas, o modo negociação divide o valor pelos credores e mostra quanto propor a cada um por mês.</span></li><li><svg width='20' height='20' aria-hidden='true'><use href='#i-check'/></svg><span>Primeiro o que ameaça os essenciais: renda em atraso, luz com risco de corte, o carro de que precisa para trabalhar. Depois, os juros mais altos.</span></li><li><svg width='20' height='20' aria-hidden='true'><use href='#i-check'/></svg><span>As propostas já trazem esse valor, referem o PARI e o PERSI junto do banco e explicam que o valor respeita o custo de vida essencial. A app nunca contacta ninguém por si.</span></li>",
+n_t:"Modo negociação",
+n_s:"<div>Disponível para dívidas<b>520 €</b></div><div>Prestações mínimas somam<b>690 €</b></div>",
+n_k:"Quanto propor a cada credor por mês",
+n_rows:"<li><i style='background:var(--cyan)'></i><span>Eletricidade em atraso<small>Risco de corte</small></span><b>70 €</b></li><li><i style='background:var(--violet)'></i><span>Crédito automóvel<small>Preciso para trabalhar</small></span><b>260 €</b></li><li><i style='background:var(--coral)'></i><span>Cartão de crédito<small>TAEG mais alta</small></span><b>140 €</b></li><li><i style='background:var(--amber)'></i><span>Crédito pessoal</span><b>50 €</b></li>",
+n_q:"“Consigo pagar 140 € por mês. Este valor foi calculado depois de assegurar o meu custo de vida essencial: habitação, alimentação, contas da casa e transporte para o trabalho.”",
+k_t:"Ferramentas do mês",
+h_t:"Cada despesa grande do mês, com a sua calculadora.",
+p_t:"Cada ferramenta transforma uma despesa real num valor para os essenciais, para o plano das dívidas partir do mês que vive de verdade. Os valores de exemplo vêm sempre marcados, e todas as premissas se podem editar.",
+t1:"<h3>Comida e lista de compras</h3><p>Orçamento por pessoa da casa, estratégia mista (compra mensal no hipermercado ou armazenista, mercado semanal para frescos, carne em promoção porcionada e congelada) e lista com preço por kg ou litro e histórico de preços.</p>",
+t2:"<h3>Combustível</h3><p>Custo por km e por mês com o consumo do seu carro e o preço que paga, para o depósito passar a ser um essencial previsível.</p>",
+t3:"<h3>Transportes</h3><p>Autocarro, metro, comboio, TVDE ou carro próprio, lado a lado por mês, com passe, estacionamento, seguro, IUC e manutenção. O preço do TVDE é estimativa; confirme na aplicação.</p>",
+t4:"<h3>Casa: arrendar ou comprar</h3><p>Compara a renda com o crédito à habitação, com premissas editáveis (Euribor, spread, entrada, IMT). Uma regra de cuidado confirma se a prestação cabe depois dos essenciais e do plano das dívidas, com reserva a sobrar.</p>",
+t5:"<h3>Telemóvel e internet</h3><p>Calcula quantos GB usa fora do Wi-Fi e o tipo de tarifário mais barato que os cobre. Nenhum operador é recomendado.</p>",
+t6:"<h3>Lazer com teto</h3><p>Um teto mensal tirado do que sobra depois dos essenciais e o efeito dele na data da dívida zero. Inclui calculadora de grelhados. Cortar o lazer a zero raramente dura.</p>",
+t7_tag:"Só no Brasil",
+t7:"<h3>Comparador de bancos</h3><p>No Brasil, taxas médias por instituição com dados públicos do Banco Central. Em Portugal, a app explica onde comparar (como o Portal do Cliente Bancário) e o que confirmar: TAEG, MTIC e comissões. Uma média nunca é a taxa proposta a si.</p>",
+sp1_t:"Lista de compras",
+sp1_rows:"<li><span class='box on'></span><span>Frango inteiro<small>1,8 kg</small></span><b>5,38 €<span class='pk'>2,99 €/kg</span></b></li><li><span class='box on'></span><span>Febras de porco, embalagem familiar<small>1,5 kg</small></span><b>8,99 €<span class='pk'>5,99 €/kg</span></b></li><li><span class='box'></span><span>Ovos<small>12 unidades</small></span><b>2,79 €<span class='pk'>0,23 €/un.</span></b></li><li><span class='box'></span><span>Arroz carolino<small>2 kg</small></span><b>2,58 €<span class='pk'>1,29 €/kg</span></b></li>",
+sp1_tot:"19,74 € de um orçamento de alimentação de 420 € no mês",
+sp2_t:"Ir trabalhar, por mês",
+sp2_n:"Exemplo simulado para 22 dias úteis. O passe e as distâncias da sua zona mudam o resultado.",
+k_p:"Grátis e Premium",
+h_p:"O grátis cobre o mês e o plano. O Premium completa o guia.",
+p_p:"Comece grátis, sem prazo. Subscreva só se as ferramentas extra ajudarem, por mês ou por ano, e cancele quando quiser.",
+free_t:"Grátis",free_n:"Não é um período experimental. Sem prazo.",
+free_l:"<li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Perfil, essenciais e valor para dívidas</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Até 3 dívidas</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Avalanche e Bola de Neve</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Data prevista da dívida zero</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Orçamento de alimentação</span></li>",
+pm_t:"Premium mensal",pm_per:"por mês, renova todos os meses",
+pa_t:"Premium anual",pa_per:"por ano, renova todos os anos",
+pa_calc:"{a} ÷ 12 = {m} por mês",pa_save:"Menos {p}% que o mensal",
+trial:"{n} dias grátis, depois o preço acima",
+prem_l:"<li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Tudo o que está no grátis</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Dívidas ilimitadas</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Modo negociação com valor por credor</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Propostas aos credores já preenchidas</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Todas as ferramentas: compras, combustível, transportes, casa, telemóvel, lazer</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Lembretes, Face ID e exportar</span></li>",
+prem_l2:"<li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Tudo o que está no Premium mensal</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Um pagamento por ano</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>O preço mais baixo por mês</span></li>",
+buy:"Disponível na app para iPhone",
+sub_1:"O Premium é uma subscrição com renovação automática vendida pela Apple. O pagamento é cobrado na sua Conta Apple quando confirma a compra. Renova automaticamente pelo mesmo preço e período, a não ser que cancele até 24 horas antes do fim do período em curso.",
+sub_2:"Para cancelar: Definições do iPhone > o seu nome > Subscrições > Rota Zero. Cancelar impede a renovação seguinte; o Premium continua ativo até ao fim do período já pago. Os reembolsos são tratados pela Apple. Num iPhone novo, use “Restaurar compras” na app.",
+sub_trial:"Período experimental grátis: {n} dias, uma vez por Conta Apple. Se não cancelar até 24 horas antes do fim, passa a subscrição paga pelo preço mostrado.",
+sub_3:"Os preços mostrados são os sugeridos para a App Store, com IVA incluído, e podem variar com o país e os escalões de preço da Apple. Vale o preço mostrado na App Store antes de confirmar.",
+k_v:"Privacidade",
+h_v:"Os seus números ficam no seu iPhone.",
+v1:"<b>Sem ligação ao banco</b><span>Os números são escritos por si. A app nunca pede credenciais do banco nem acesso à conta.</span>",
+v2:"<b>Sem registo, sem servidor</b><span>Perfil, rendimento, essenciais, dívidas e listas ficam só no aparelho.</span>",
+v3:"<b>Sem analytics, sem rastreamento</b><span>Nenhum SDK de rastreamento e nenhum perfil seu, na app ou noutras apps.</span>",
+v4:"<b>Face ID pelo iOS</b><span>Com o Premium, pode bloquear a app. O iOS confirma o rosto; a app só recebe sim ou não.</span>",
+lab_t:"Privacidade da app",lab_v:"Dados não recolhidos",lab_n:"O rótulo de privacidade que declaramos na App Store.",
+h_f:"Perguntas",
+faq:"<details><summary>O Rota Zero é grátis?</summary><p>Sim. A descarga é grátis e a versão grátis não é um período experimental: perfil, essenciais, valor para dívidas, até 3 dívidas, as duas estratégias, a data prevista da dívida zero e o orçamento de alimentação.</p></details><details><summary>Como funcionam os planos mensal e anual? Como cancelo?</summary><p>Ambos são subscrições com renovação automática vendidas pela Apple. O mensal renova todos os meses; o anual renova todos os anos e fica mais barato por mês. Cancele quando quiser em Definições &gt; o seu nome &gt; Subscrições, até 24 horas antes da renovação. O Premium continua ativo até ao fim do período pago.</p></details><details><summary>Porque é que a app pergunta como ganho?</summary><p>Porque a mesma dívida não pesa igual para toda a gente. Um salário fixo, um rendimento que muda todos os meses e um rendimento que chega com a colheita pedem reservas diferentes e outra ordem de pagamento. O perfil ajusta isso. Os essenciais continuam protegidos em todos os perfis.</p></details><details><summary>E se as prestações mínimas não couberem?</summary><p>A app entra no modo negociação. Divide o valor disponível pelos credores, a começar pelas dívidas que ameaçam os essenciais, e mostra quanto propor a cada um. Quem contacta é você; a app não fala com ninguém.</p></details><details><summary>Há comparador de bancos em Portugal?</summary><p>O comparador com taxas médias por instituição existe só no Brasil. Em Portugal, a app explica onde comparar propostas e o que confirmar (TAEG, MTIC, comissões) antes de mudar uma dívida de banco.</p></details><details><summary>Preciso de ligar o banco? Onde ficam os meus dados?</summary><p>Não há ligação a bancos de nenhum tipo. Tudo o que escreve fica no seu iPhone. Não há registo nem servidor, por isso nunca recebemos os seus números.</p></details><details><summary>A data da dívida zero é garantida?</summary><p>Não. É uma projeção com base nos números que indica e supõe que continua a pagar o valor planeado. Juros, comissões e o orçamento mudam; use-a como guia e atualize quando algo mudar.</p></details><details><summary>Isto é aconselhamento financeiro?</summary><p>Não. O Rota Zero é uma ferramenta educativa, não é consultoria financeira. Não empresta dinheiro, não liquida dívidas e não contacta credores. Para apoio gratuito, procure a DECO ou a Rede de Apoio ao Consumidor Endividado (RACE).</p></details>",
+h_z:"Comece pelo mês, não pelas dívidas.",
+p_z:"Descarregue grátis, escolha o perfil, indique os essenciais e veja o que sobra para o plano. Subscreva só se as ferramentas extra ajudarem.",
+f_nav:"Informação legal e suporte",f_priv:"Privacidade",f_terms:"Termos",f_sup:"Suporte",f_imp:"Impressum (Alemanha)",
+f_disc:"O Rota Zero é uma ferramenta educativa, não é consultoria financeira. Não é um serviço de renegociação, não empresta dinheiro e não contacta credores. Todas as projeções são simulações com os dados que indica e não são garantidas.",
+f_tm:"Apple, o logótipo da Apple, iPhone, Face ID e App Store são marcas comerciais da Apple Inc., registadas nos EUA e noutros países."
+};
+
+I18N["de"]={
+title:"Rota Zero: Monatsplan und Schulden-Tilgungsplan fürs iPhone",
+desc:"Ein Begleiter für den ganzen Monat. Rota Zero sichert zuerst Miete, Essen, Strom und Mobilität, passt sich an, wie du verdienst, und rechnet erst dann den Tilgungsplan und die Beträge für Gläubiger. Ohne Bankanbindung.",
+sel:"Sprache",nav_a:"Abschnitte",nav_1:"Dein Profil",nav_2:"Werkzeuge",nav_3:"Premium",nav_4:"Fragen",
+badge_s:"Laden im",badge_a:"Rota Zero im App Store laden",
+k_h:"Monatsplan und Tilgungsplan fürs iPhone",
+h1:"Erst den Monat sichern. <em>Dann</em> die Route auf null planen.",
+sub:"Rota Zero begleitet den ganzen Monat. Zuerst kommen <b>Miete, Lebensmittel, Strom, Heizung, Handy und der Weg zur Arbeit</b>, angepasst daran, wie du verdienst. Erst danach entsteht der Plan: welche Schuld zuerst, wie viel für jede und was du Gläubigern anbieten kannst, wenn die Mindestraten nicht passen.",
+n1:"Kostenloser Download",n2:"Premium ab {m}/Monat im Jahresabo",n3:"Ohne Bankanbindung",
+mock_a:"Rota-Zero-Übersicht mit simulierten Zahlen: voraussichtliches Datum der Schuldenfreiheit mit Fortschrittsring, das Monatseinkommen aufgeteilt in Fixkosten, Schulden, Freizeit und Puffer, nächste Fälligkeiten und Abkürzungen zu den Werkzeugen.",
+simtag:"Simulation",
+m_hi:"Guten Abend",m_title:"Dein Monat",m_zero:"Schuldenfrei im",m_date:"Juni 2029",m_paid:"der Route geschafft",m_inc:"Einkommen diesen Monat",m_next:"Als Nächstes fällig",
+orb_tag:"Simulation",orb_cap:"Schulden-Orbit mit Beispielschulden",orb_l1:"Schuld (Größe = Saldo)",orb_l2:"Abbezahlt",orb_l3:"Dein Weg zur 0",
+cap:"Simulation mit Beispielzahlen. Keine Daten einer echten Person.",
+mock:{pct:20,lpct:6,
+ parts:[["Fixkosten","teal",1520],["Schulden","violet",560],["Freizeit","amber",60],["Puffer","cyan",160]],
+ due:[["Ratenkredit","Fällig am 1.",240],["Autokredit","Fällig am 15.",220]],
+ mods:["Essen","Sprit","Mobilität","Wohnen","Handy","Freizeit"],
+ tabs:["Plan","Fixkosten","Schulden","Verhandeln","Werkzeuge"],
+ tr:[["Deutschlandticket",63],["Fahrdienst-App, 2 Fahrten am Tag",240],["Eigenes Auto, alle Kosten",420]]},
+k_pf:"Dein Profil",
+h_pf:"Dieselbe Schuld wiegt nicht für jedes Einkommen gleich.",
+p_pf:"Ein kleiner Familienbetrieb in der Landwirtschaft ist kein Großbetrieb; eine Beamtin ist keine Selbstständige; die Reinigungskraft im Minijob und die Friseurin rechnen anders als ein Lehrer. Jede und jeder hat eigene Kreditlimits, Zinsen und Abgaben, beim Staat und bei der Bank. Rota Zero fragt, wie du verdienst, und passt das angerechnete Einkommen, die Rücklage, die Abgaben als Fixkosten und die Reihenfolge der Verhandlung an.",
+pf_l:"<li><b>Angestellte</b><span>Nettolohn, der wirklich auf dem Konto ankommt.</span></li><li><b>Beamtinnen und Beamte</b><span>Stabile Bezüge; kürzeres Rücklagenziel von 2 Monaten.</span></li><li><b>Selbstständige</b><span>Der Plan rechnet mit den schwächsten Monaten; Vorauszahlungen ans Finanzamt zählen als Fixkosten.</span></li><li><b>Minijob</b><span>Fester kleiner Verdienst, oft neben anderen Einkommen; beides wird getrennt erfasst.</span></li><li><b>Unternehmerinnen und Unternehmer</b><span>Betriebs- und Haushaltsgeld getrennt; besicherte Schulden werden markiert.</span></li><li><b>Landwirtschaft</b><span>Jahresplan nach Ernte, Raten in den Monaten mit Einnahmen. SVLFG-Beiträge als Fixkosten.</span></li><li><b>Rentnerinnen und Rentner</b><span>Nettorente und Erklärung der Pfändungsfreigrenze und des P-Kontos.</span></li><li><b>Gerade ohne festes Einkommen</b><span>Nur, was wirklich hereinkommt, als vorübergehend markiert.</span></li>",
+r1:"<b>Festes Gehalt</b><span>Zählt das Netto, das aufs Konto kommt. Rücklagenziel: 3 Monate.</span>",
+r2:"<b>Schwankendes Einkommen</b><span>Zählt den Schnitt der 3 schwächsten Monate der letzten 12. Rücklagenziel: 6 Monate.</span>",
+r3:"<b>Saisonales Einkommen</b><span>Ernteerlöse minus Produktionskosten, geteilt durch 12, mit einem Liquiditätskalender Monat für Monat.</span>",
+r4:"<b>Rente</b><span>Zählt die Nettorente und erklärt, welcher Teil vor Pfändung geschützt ist.</span>",
+pf_note:"Was das Profil nie ändert: Die Fixkosten des Haushalts kommen zuerst, für alle. Das Profil passt den Plan um sie herum an, nie umgekehrt.",
+k_e:"Die Grundregel",
+h_e:"Miete, Essen und Strom kommen vor jeder Schuld.",
+p_e:"Die meisten Tilgungspläne beginnen bei den Schulden. Rota Zero beginnt beim Monat. Du trägst dein Nettoeinkommen und deine Lebenshaltungskosten ein; der Plan nutzt nur, was übrig bleibt, nie mehr. Du kannst immer auch weniger einplanen.",
+f1:"Einkommen<span>So, wie dein Profil es zählt</span>",
+f2:"Fixkosten<span>Zuerst geschützt, für alle gleich</span>",
+f3:"Rücklage und Freizeit<span>Ein optionaler Puffer und ein Freizeitlimit</span>",
+f4:"Schulden<span>Der Plan geht nie darüber hinaus</span>",
+e_l:"<li style='--c:var(--violet)'><i></i>Miete und Nebenkosten</li><li style='--c:var(--cyan)'><i></i>Strom und Heizung</li><li style='--c:var(--teal)'><i></i>Lebensmittel und Drogerie</li><li style='--c:var(--cyan)'><i></i>Handy und Internet</li><li style='--c:var(--amber)'><i></i>Deutschlandticket oder Sprit</li><li style='--c:var(--coral)'><i></i>Gesundheit</li><li style='--c:var(--violet)'><i></i>Kita oder Schule</li><li style='--c:var(--teal)'><i></i>Rundfunkbeitrag und Versicherungen</li>",
+k_n:"Tilgungsplan und Verhandlung",
+h_n:"Eine Route auf null, die zum Übrigen passt.",
+p_n:"Ist der Monat gesichert, rechnet Rota Zero den Plan: Lawine (geringste Zinsen) oder Schneeball (schnelle Erfolge), wie viel für jede Schuld und das voraussichtliche Datum der Schuldenfreiheit im Vergleich zu „nur Mindestraten“.",
+l_n:"<li><svg width='20' height='20' aria-hidden='true'><use href='#i-check'/></svg><span>Reicht das Übrige nicht für alle Mindestraten, verteilt der Verhandlungsmodus den Betrag auf die Gläubiger und zeigt, wie viel du jedem pro Monat anbieten kannst.</span></li><li><svg width='20' height='20' aria-hidden='true'><use href='#i-check'/></svg><span>Zuerst, was Lebenswichtiges gefährdet: Mietrückstand, drohende Stromsperre, das Auto für die Arbeit. Danach die höchsten Zinsen.</span></li><li><svg width='20' height='20' aria-hidden='true'><use href='#i-check'/></svg><span>Vorlagen für Ratenpause, Dispo-Umschuldung, Inkasso-Auskunft nach § 13a RDG und Stundung beim Finanzamt, mit deinem Betrag ausgefüllt. Die App kontaktiert niemanden für dich.</span></li>",
+n_t:"Verhandlungsmodus",
+n_s:"<div>Verfügbar für Schulden<b>520 €</b></div><div>Mindestraten zusammen<b>690 €</b></div>",
+n_k:"Was du jedem Gläubiger pro Monat anbieten kannst",
+n_rows:"<li><i style='background:var(--cyan)'></i><span>Stromrückstand<small>Sperre droht</small></span><b>70 €</b></li><li><i style='background:var(--violet)'></i><span>Autokredit<small>Für die Arbeit nötig</small></span><b>260 €</b></li><li><i style='background:var(--coral)'></i><span>Dispo<small>Höchster Zins</small></span><b>140 €</b></li><li><i style='background:var(--amber)'></i><span>Ratenkauf Onlineshop</span><b>50 €</b></li>",
+n_q:"„Ich kann monatlich 140 € zahlen. Dieser Betrag wurde berechnet, nachdem meine notwendigen Lebenshaltungskosten gedeckt sind: Wohnen, Lebensmittel, Energie und der Weg zur Arbeit.“",
+k_t:"Werkzeuge für den Monat",
+h_t:"Jeder große Posten im Monat, mit eigenem Rechner.",
+p_t:"Jedes Werkzeug macht aus einer echten Ausgabe einen Betrag für die Fixkosten, damit der Tilgungsplan beim Monat beginnt, den du wirklich lebst. Beispielwerte sind immer gekennzeichnet, jede Annahme lässt sich ändern.",
+t1:"<h3>Essen und Einkaufsliste</h3><p>Budget pro Person im Haushalt, gemischte Strategie (Monatseinkauf im Discounter, Wochenmarkt für Frisches, Fleisch im Angebot portionieren und einfrieren) und eine Liste mit Grundpreis pro kg oder Liter und Preisverlauf.</p>",
+t2:"<h3>Sprit</h3><p>Kosten pro Kilometer und pro Monat aus dem Verbrauch deines Autos und dem Preis, den du zahlst, damit der Tank ein planbarer Posten wird.</p>",
+t3:"<h3>Mobilität</h3><p>Bus, U-Bahn, S-Bahn und Regionalzug mit Deutschlandticket, Fahrdienst-App oder eigenes Auto, pro Monat nebeneinander, mit Parken, Versicherung, Kfz-Steuer und Wartung. App-Preise sind Schätzungen; bitte in der App prüfen.</p>",
+t4:"<h3>Wohnen: mieten oder kaufen</h3><p>Vergleicht Miete mit Baufinanzierung, mit änderbaren Annahmen (Sollzins, Eigenkapital, Grunderwerbsteuer, Notar). Eine Vorsichtsregel prüft, ob die Rate nach Fixkosten und Tilgungsplan passt und eine Rücklage bleibt.</p>",
+t5:"<h3>Handy und Internet</h3><p>Schätzt, wie viele GB du außerhalb des WLANs wirklich brauchst, und welcher Tariftyp das am günstigsten abdeckt, auch bei 28-Tage-Laufzeit. Kein Anbieter wird empfohlen.</p>",
+t6:"<h3>Freizeit mit Limit</h3><p>Ein Monatslimit aus dem, was nach den Fixkosten bleibt, und wie sich das Datum der Schuldenfreiheit damit verschiebt. Mit Grillrechner inklusive Pfand. Freizeit ganz zu streichen hält selten lange.</p>",
+t7_tag:"Nur Brasilien",
+t7:"<h3>Bankenvergleich</h3><p>In Brasilien zeigt die App Durchschnittszinsen pro Bank aus öffentlichen Daten der Zentralbank. In Deutschland erklärt sie, worauf du achtest: effektiver Jahreszins und Gesamtbetrag in der Europäischen Standardinformation, Dispo in einen Ratenkredit umschulden. Ein Durchschnitt ist nie dein Angebot.</p>",
+sp1_t:"Einkaufsliste",
+sp1_rows:"<li><span class='box on'></span><span>Hähnchen, ganz<small>1,2 kg</small></span><b>5,99 €<span class='pk'>4,99 €/kg</span></b></li><li><span class='box on'></span><span>Schweinenacken, Großpackung<small>1,5 kg</small></span><b>10,49 €<span class='pk'>6,99 €/kg</span></b></li><li><span class='box'></span><span>Eier<small>10 Stück</small></span><b>2,99 €<span class='pk'>0,30 €/Stück</span></b></li><li><span class='box'></span><span>Reis<small>1 kg</small></span><b>1,79 €<span class='pk'>1,79 €/kg</span></b></li>",
+sp1_tot:"21,26 € von 380 € Lebensmittelbudget im Monat",
+sp2_t:"Zur Arbeit, pro Monat",
+sp2_n:"Simuliertes Beispiel für 22 Arbeitstage. Tarife und Wege an deinem Ort ändern das Ergebnis.",
+k_p:"Kostenlos und Premium",
+h_p:"Kostenlos gibt es den Monat und den Plan. Premium macht den Begleiter komplett.",
+p_p:"Starte kostenlos und ohne Zeitlimit. Abonniere nur, wenn die zusätzlichen Werkzeuge helfen, monatlich oder jährlich, und kündige jederzeit.",
+free_t:"Kostenlos",free_n:"Kein Testzeitraum. Ohne Zeitlimit.",
+free_l:"<li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Profil, Fixkosten und Betrag für Schulden</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Bis zu 3 Schulden</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Lawine und Schneeball</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Voraussichtliches Datum der Schuldenfreiheit</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Lebensmittelbudget</span></li>",
+pm_t:"Premium monatlich",pm_per:"pro Monat, verlängert sich monatlich",
+pa_t:"Premium jährlich",pa_per:"pro Jahr, verlängert sich jährlich",
+pa_calc:"{a} ÷ 12 = {m} pro Monat",pa_save:"{p} % günstiger als monatlich",
+trial:"{n} Tage kostenlos testen, danach der Preis oben",
+prem_l:"<li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Alles aus Kostenlos</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Unbegrenzt viele Schulden</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Verhandlungsmodus mit Betrag pro Gläubiger</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Ausgefüllte Vorlagen für Gläubiger</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Alle Werkzeuge: Einkauf, Sprit, Mobilität, Wohnen, Handy, Freizeit</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Erinnerungen, Face-ID-Sperre, Export</span></li>",
+prem_l2:"<li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Alles aus Premium monatlich</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Eine Zahlung im Jahr</span></li><li><svg width='16' height='16' aria-hidden='true'><use href='#i-check'/></svg><span>Der niedrigste Preis pro Monat</span></li>",
+buy:"In der iPhone-App erhältlich",
+sub_1:"Premium ist ein sich automatisch verlängerndes Abo, verkauft von Apple. Die Zahlung wird bei Bestätigung des Kaufs über deinen Apple Account abgerechnet. Das Abo verlängert sich automatisch zum gleichen Preis und Zeitraum, wenn du nicht spätestens 24 Stunden vor Ende des laufenden Zeitraums kündigst.",
+sub_2:"Kündigen: iPhone-Einstellungen > dein Name > Abonnements > Rota Zero. Die Kündigung beendet die nächste Verlängerung; Premium bleibt bis zum Ende des bezahlten Zeitraums aktiv. Erstattungen laufen über Apple. Auf einem neuen iPhone „Käufe wiederherstellen“ in der App nutzen.",
+sub_trial:"Kostenloser Testzeitraum: {n} Tage, einmal pro Apple Account. Wenn du nicht spätestens 24 Stunden vor dem Ende kündigst, wird daraus ein kostenpflichtiges Abo zum angezeigten Preis.",
+sub_3:"Die Preise sind empfohlene App-Store-Preise inklusive 19 % MwSt. und können je nach Land und Apple-Preisstufen abweichen. Es gilt der Preis, den der App Store vor der Bestätigung anzeigt.",
+k_v:"Datenschutz",
+h_v:"Deine Zahlen bleiben auf deinem iPhone.",
+v1:"<b>Keine Bankanbindung</b><span>Du tippst die Zahlen selbst ein. Die App fragt nie nach Bank-Logins oder Kontozugriff.</span>",
+v2:"<b>Kein Konto, kein Server</b><span>Profil, Einkommen, Fixkosten, Schulden und Listen liegen nur auf dem Gerät.</span>",
+v3:"<b>Keine Analyse, kein Tracking</b><span>Keine Tracking-SDKs und kein Profil von dir, weder in der App noch app-übergreifend.</span>",
+v4:"<b>Face ID durch iOS</b><span>Mit Premium kannst du die App sperren. iOS prüft dein Gesicht; die App erhält nur ja oder nein.</span>",
+lab_t:"App-Datenschutz",lab_v:"Keine Daten erfasst",lab_n:"Das Datenschutzetikett, das wir im App Store angeben.",
+h_f:"Fragen",
+faq:"<details><summary>Ist Rota Zero kostenlos?</summary><p>Ja. Der Download ist kostenlos und die kostenlose Version ist kein Testzeitraum: Profil, Fixkosten, Betrag für Schulden, bis zu 3 Schulden, beide Methoden, das voraussichtliche Datum der Schuldenfreiheit und das Lebensmittelbudget.</p></details><details><summary>Wie funktionieren Monats- und Jahresabo? Wie kündige ich?</summary><p>Beide sind sich automatisch verlängernde Abos, verkauft von Apple. Das Monatsabo verlängert sich jeden Monat, das Jahresabo jedes Jahr und ist pro Monat günstiger. Kündige jederzeit unter Einstellungen &gt; dein Name &gt; Abonnements, spätestens 24 Stunden vor der Verlängerung. Premium bleibt bis zum Ende des bezahlten Zeitraums aktiv.</p></details><details><summary>Warum fragt die App, wie ich verdiene?</summary><p>Weil dieselbe Schuld nicht für jedes Einkommen gleich wiegt. Ein festes Gehalt, ein schwankendes Einkommen und Einnahmen zur Ernte brauchen unterschiedliche Rücklagen und eine andere Reihenfolge. Das Profil passt das an. Die Fixkosten bleiben in jedem Profil geschützt.</p></details><details><summary>Was passiert, wenn die Mindestraten nicht passen?</summary><p>Die App wechselt in den Verhandlungsmodus. Sie verteilt den verfügbaren Betrag auf die Gläubiger, zuerst auf Schulden, die Lebenswichtiges gefährden, und zeigt, wie viel du jedem anbieten kannst. Anrufen oder schreiben musst du selbst; die App kontaktiert niemanden.</p></details><details><summary>Gibt es den Bankenvergleich in Deutschland?</summary><p>Der Vergleich mit Durchschnittszinsen pro Bank ist nur für Brasilien verfügbar. In Deutschland erklärt die App, wo du Angebote vergleichen kannst und was du vor einer Umschuldung prüfst: effektiver Jahreszins, Gesamtbetrag und Gebühren.</p></details><details><summary>Muss ich mein Bankkonto verbinden? Wo sind meine Daten?</summary><p>Es gibt keinerlei Bankanbindung. Alles, was du eingibst, bleibt auf deinem iPhone. Es gibt kein Konto und keinen Server, wir erhalten deine Zahlen also nie.</p></details><details><summary>Ist das Datum der Schuldenfreiheit garantiert?</summary><p>Nein. Es ist eine Hochrechnung mit deinen Eingaben und setzt voraus, dass du den geplanten Betrag weiter zahlst. Zinsen, Gebühren und dein Budget können sich ändern; nutze es als Orientierung und aktualisiere es.</p></details><details><summary>Ist das eine Finanzberatung?</summary><p>Nein. Rota Zero ist ein Werkzeug zum Lernen und Planen, keine Finanz-, Rechts- oder Schuldnerberatung. Die App verleiht kein Geld, übernimmt keine Schulden und kontaktiert keine Gläubiger. Kostenlose Hilfe gibt es bei anerkannten Schuldnerberatungsstellen, etwa von Caritas, Diakonie oder Verbraucherzentralen.</p></details>",
+h_z:"Fang beim Monat an, nicht bei den Schulden.",
+p_z:"Kostenlos laden, Profil und Fixkosten eintragen und sehen, was für den Plan bleibt. Abonniere nur, wenn die zusätzlichen Werkzeuge helfen.",
+f_nav:"Rechtliches und Support",f_priv:"Datenschutz",f_terms:"Nutzungsbedingungen",f_sup:"Support",f_imp:"Impressum",
+f_disc:"Rota Zero ist ein Werkzeug zum Lernen und Planen, keine Finanzberatung. Kein Kreditgeber, keine Schuldnerberatung und kein Inkasso. Alle Hochrechnungen sind Simulationen mit deinen Eingaben und nicht garantiert.",
+f_tm:"Apple, das Apple-Logo, iPhone, Face ID und App Store sind Marken der Apple Inc., die in den USA und weiteren Ländern eingetragen sind."
+};
+</script>
+<script>
+/* =====================================================================
+   PREÇOS DO PREMIUM (configure aqui)
+   - Valores iguais aos da App Store Connect (com.rotazero.app.pro.monthly
+     e com.rotazero.app.pro.annual). A Apple define o preço final por país.
+   - on:false esconde o plano.
+   - trialDays: 0 = sem teste grátis. Ex.: 7 mostra "7 dias grátis" e a
+     explicação da conversão (só ative se a oferta introdutória existir
+     na App Store Connect).
+   - trialOn: em quais planos o teste aparece ("annual", "monthly" ou ambos).
+   ===================================================================== */
+var PRICES={
+  trialDays:0,
+  trialOn:["annual"],
+  currency:{"en":"USD","pt-BR":"BRL","pt-PT":"EUR","de":"EUR"},
+  monthly:{on:true,"en":2.99,"pt-BR":9.90,"pt-PT":2.99,"de":2.99},
+  annual: {on:true,"en":19.99,"pt-BR":59.90,"pt-PT":19.99,"de":19.99}
+};
+
+(function(){
+  var d=document,root=d.documentElement,cur="en";
+  /* LINK DA APP STORE: cole aqui (ex.: https://apps.apple.com/app/id0000000000). */
+  var APP_STORE_URL="";
+  var LOC={"en":"en-US","pt-BR":"pt-BR","pt-PT":"pt-PT","de":"de-DE"};
+  var HASH={"en":"en","pt-BR":"pt","pt-PT":"pt-pt","de":"de"};
+  d.getElementById("yr").textContent=new Date().getFullYear();
+  if(APP_STORE_URL)d.querySelectorAll("[data-store]").forEach(function(a){a.href=APP_STORE_URL});
+
+  function norm(v){
+    v=(v||"").toLowerCase().replace("_","-");
+    if(v==="pt-pt")return"pt-PT";
+    if(v==="pt"||v==="pt-br")return"pt-BR";
+    if(v==="de"||v.indexOf("de-")===0)return"de";
+    if(v==="en"||v.indexOf("en-")===0)return"en";
+    return null;
+  }
+  function fromHash(){return norm((location.hash||"").slice(1))}
+  function stored(){try{return norm(localStorage.getItem("rz-lang"))}catch(e){return null}}
+  function guess(){
+    var ls=navigator.languages||[navigator.language||""];
+    for(var i=0;i<ls.length;i++){var l=(ls[i]||"").toLowerCase();
+      if(l.indexOf("pt-pt")===0||l==="pt-ao"||l==="pt-mz")return"pt-PT";
+      if(l.indexOf("pt")===0)return"pt-BR";
+      if(l.indexOf("de")===0)return"de";
+      if(l.indexOf("en")===0)return"en";}
+    return"en";
+  }
+  function money(v,lang,dec){
+    var s=new Intl.NumberFormat(LOC[lang],{style:"currency",currency:PRICES.currency[lang],minimumFractionDigits:dec,maximumFractionDigits:dec}).format(v);
+    return lang==="en"?s.replace(/^\$/,"US$ "):s;
+  }
+  function fill(s,o){return s.replace(/\{(\w+)\}/g,function(m,k){return o[k]!=null?o[k]:m})}
+
+  function pricing(lang,t){
+    var m=PRICES.monthly,a=PRICES.annual,$=function(id){return d.getElementById(id)};
+    $("pr-free").textContent=money(0,lang,0);
+    $("plan-m").hidden=!m.on;$("plan-a").hidden=!a.on;
+    var pm=m[lang],pa=a[lang];
+    $("pr-m").textContent=money(pm,lang,2);
+    $("pr-a").textContent=money(pa,lang,2);
+    var perMonth=Math.round(pa/12*100)/100,pct=Math.round((1-pa/(pm*12))*100);
+    $("calc-a").textContent=fill(t.pa_calc,{a:money(pa,lang,2),m:money(perMonth,lang,2)});
+    $("save-a").textContent=fill(t.pa_save,{p:pct});
+    $("save-a").hidden=!(m.on&&pct>0);
+    var td=PRICES.trialDays|0;
+    ["m","a"].forEach(function(k){
+      var el=$("tr-"+k),on=td>0&&PRICES.trialOn.indexOf(k==="m"?"monthly":"annual")>-1;
+      el.hidden=!on;if(on)el.textContent=fill(t.trial,{n:td});
+    });
+    $("sub-trial").hidden=!(td>0);if(td>0)$("sub-trial").textContent=fill(t.sub_trial,{n:td});
+    var low=a.on?perMonth:pm;
+    d.querySelectorAll(".prem-note").forEach(function(e){e.textContent=fill(t.n2,{m:money(low,lang,2)})});
+  }
+
+  var COL={cyan:"#00C8FF",violet:"#765BFF",coral:"#FF8A7A",amber:"#FFC861",teal:"#3DD9C1"};
+  var IC=["#i-cart","#i-fuel","#i-bus","#i-home","#i-wifi","#i-cup"];
+  var TI=["#i-route","#i-home","#i-list","#i-chat","#i-box"];
+  function mock(lang,m){
+    var f=function(v){return new Intl.NumberFormat(LOC[lang],{style:"currency",currency:PRICES.currency[lang],maximumFractionDigits:0}).format(v)},
+        $=function(id){return d.getElementById(id)};
+    var total=m.parts.reduce(function(s,p){return s+p[2]},0);
+    $("m-income").textContent=f(total);
+    $("m-bar").innerHTML=m.parts.map(function(p){return'<i style="flex:'+p[2]+';background:'+COL[p[1]]+'"></i>'}).join("");
+    $("m-leg").innerHTML=m.parts.map(function(p){return'<div><i style="background:'+COL[p[1]]+'"></i><span>'+p[0]+'</span><b class="s-val">'+f(p[2])+'</b></div>'}).join("");
+    $("m-due").innerHTML=m.due.map(function(r){return'<div class="s-row"><span>'+r[0]+'<small>'+r[1]+'</small></span><b class="s-val">'+f(r[2])+'</b></div>'}).join("");
+    $("m-mods").innerHTML=m.mods.map(function(x,i){return'<span><svg aria-hidden="true"><use href="'+IC[i]+'"/></svg>'+x+'</span>'}).join("");
+    $("m-tabs").innerHTML=m.tabs.map(function(x,i){return'<span class="'+(i===0?"on":"")+'"><svg width="17" height="17" aria-hidden="true"><use href="'+TI[i]+'"/></svg>'+x+'</span>'}).join("");
+    var c=182.2;$("m-ring").setAttribute("stroke-dashoffset",(c*(1-m.pct/100)).toFixed(1));
+    $("m-pct").textContent=new Intl.NumberFormat(LOC[lang],{style:"percent"}).format(m.pct/100);
+    var max=Math.max.apply(null,m.tr.map(function(r){return r[1]})),tc=["cyan","teal","amber","coral"];
+    $("tr-bars").innerHTML=m.tr.map(function(r,i){return'<li><span>'+r[0]+'</span><b class="num">'+f(r[1])+'</b><span class="t" aria-hidden="true"><i style="width:'+Math.max(3,r[1]/max*100).toFixed(1)+'%;--c:'+COL[tc[i%4]]+'"></i></span></li>'}).join("");
+    $("l-meter").style.width=m.lpct+"%";
+  }
+
+  function apply(lang,push){
+    var t=I18N[lang]||I18N.en;cur=lang;
+    root.lang=LOC[lang];
+    d.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n");if(t[k]!=null)el.innerHTML=t[k]});
+    d.querySelectorAll("[data-i18n-aria]").forEach(function(el){var k=el.getAttribute("data-i18n-aria");if(t[k]!=null)el.setAttribute("aria-label",t[k])});
+    d.querySelectorAll("[data-i18n-content]").forEach(function(el){el.setAttribute("content",t[el.getAttribute("data-i18n-content")])});
+    d.title=t.title;
+    var bs=d.getElementById("badge-s");if(bs)bs.textContent=t.badge_s;
+    d.getElementById("lang").value=lang;
+    d.querySelectorAll("[data-page]").forEach(function(a){a.href=a.getAttribute("data-page")+"#"+HASH[lang]});
+    try{localStorage.setItem("rz-lang",lang)}catch(e){}
+    if(push&&history.replaceState)history.replaceState(null,"","#"+HASH[lang]);
+    pricing(lang,t);mock(lang,t.mock);
+  }
+  d.getElementById("lang").addEventListener("change",function(){apply(this.value,true)});
+  window.addEventListener("hashchange",function(){var l=fromHash();if(l&&l!==cur)apply(l,false)});
+  apply(fromHash()||stored()||guess(),false);
+
+  var bar=d.getElementById("m-bar");
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){requestAnimationFrame(function(){bar.classList.remove("wait")});o.disconnect()}})},{threshold:.3}).observe(bar);
+  }else bar.classList.remove("wait");
+
+})();
+</script>
+<script src="assets/earth/rz-globe.js" defer></script>
+</body>
+</html>
